@@ -20,6 +20,11 @@ namespace Core.DAO
             return new List<Knjiga>(_knjige);
         }
 
+        public Knjiga? GetById(int id)
+        {
+            return _knjige.FirstOrDefault(k => k.Id == id);
+        }
+
         public Knjiga? GetByIsbn(string isbn)
         {
             return _knjige.FirstOrDefault(k => k.ISBN == isbn);
@@ -27,24 +32,26 @@ namespace Core.DAO
 
         public void Add(Knjiga knjiga)
         {
+            knjiga.Id = _knjige.Count == 0 ? 1 : _knjige.Max(k => k.Id) + 1;
             _knjige.Add(knjiga);
             Save();
         }
 
         public void Update(Knjiga knjiga)
         {
-            int index = _knjige.FindIndex(k => k.ISBN == knjiga.ISBN);
+            Knjiga? postojeca = GetById(knjiga.Id);
 
-            if (index >= 0)
+            if (postojeca != null)
             {
-                _knjige[index] = knjiga;
+                // prepisemo polja u postojeci objekat, da kupovine i liste zelja ostanu povezani
+                postojeca.PrepisiOsnovnePodatke(knjiga);
                 Save();
             }
         }
 
-        public bool Delete(string isbn)
+        public bool Delete(int id)
         {
-            Knjiga? knjiga = GetByIsbn(isbn);
+            Knjiga? knjiga = GetById(id);
 
             if (knjiga == null)
                 return false;

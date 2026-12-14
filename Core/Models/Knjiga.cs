@@ -1,62 +1,72 @@
 using System.Globalization;
 using Core.Storage.Serialization;
+using Core.Utils;
 
 namespace Core.Models
 {
     public class Knjiga : ISerializable
     {
-        public string ISBN { get; set; } = string.Empty;
+        public int Id { get; set; }                        // kljuc
+        public string ISBN { get; set; } = string.Empty;   // obican atribut, vise nije kljuc
         public string Naziv { get; set; } = string.Empty;
         public string Zanr { get; set; } = string.Empty;
         public int GodinaIzdanja { get; set; }
         public decimal Cena { get; set; }
         public int BrojStrana { get; set; }
 
-        public List<int> AutorIds { get; set; } = new();
-        public string SifraIzdavaca { get; set; } = string.Empty;
+        // VEZE (pravi objekti):
+        public List<Autor> Autori { get; set; } = new();
+        public Izdavac? Izdavac { get; set; }
+        public List<Posetilac> Kupili { get; set; } = new();       // posetioci koji su kupili knjigu
+        public List<Posetilac> ListaZelja { get; set; } = new();   // posetioci koji je imaju na listi zelja
+        // Kupili i ListaZelja se NE cuvaju u fajlu knjige: njih Povezivac sastavi iz
+        // fajla kupovina i iz liste zelja posetilaca.
 
-        public List<int> KupiliPosetiociIds { get; set; } = new();
-        public List<int> ListaZeljaPosetiociIds { get; set; } = new();
+        // PRIVREMENO: ID-jevi procitani iz fajla, koristi ih samo Povezivac
+        public List<int> UcitaniAutoriIds { get; set; } = new();
+        public int? UcitanIzdavacId { get; set; }
 
         public string[] ToCSV()
         {
             return new string[]
             {
-        ISBN,
-        Naziv,
-        Zanr,
-        GodinaIzdanja.ToString(),
-        Cena.ToString(CultureInfo.InvariantCulture),
-        BrojStrana.ToString(),
-        string.Join(";", AutorIds),
-        SifraIzdavaca,
-        string.Join(";", KupiliPosetiociIds),
-        string.Join(";", ListaZeljaPosetiociIds)
+                Id.ToString(),
+                ISBN,
+                Naziv,
+                Zanr,
+                GodinaIzdanja.ToString(),
+                Cena.ToString(CultureInfo.InvariantCulture),
+                BrojStrana.ToString(),
+                Ids.Spoji(Autori.Select(a => a.Id)),
+                Izdavac != null ? Izdavac.Id.ToString() : (UcitanIzdavacId.HasValue ? UcitanIzdavacId.Value.ToString() : "")
             };
         }
 
         public void FromCSV(string[] values)
         {
-            ISBN = values[0];
-            Naziv = values[1];
-            Zanr = values[2];
-            GodinaIzdanja = int.Parse(values[3]);
-            Cena = decimal.Parse(values[4], CultureInfo.InvariantCulture);
-            BrojStrana = int.Parse(values[5]);
+            Id = int.Parse(values[0]);
+            ISBN = values[1];
+            Naziv = values[2];
+            Zanr = values[3];
+            GodinaIzdanja = int.Parse(values[4]);
+            Cena = decimal.Parse(values[5], CultureInfo.InvariantCulture);
+            BrojStrana = int.Parse(values[6]);
+            UcitaniAutoriIds = Ids.Razdvoji(values[7]);
+            UcitanIzdavacId = values[8].Length == 0 ? null : int.Parse(values[8]);
+        }
 
-            AutorIds = string.IsNullOrEmpty(values[6])
-                ? new List<int>()
-                : values[6].Split(';').Select(int.Parse).ToList();
-
-            SifraIzdavaca = values[7];
-
-            KupiliPosetiociIds = string.IsNullOrEmpty(values[8])
-                ? new List<int>()
-                : values[8].Split(';').Select(int.Parse).ToList();
-
-            ListaZeljaPosetiociIds = string.IsNullOrEmpty(values[9])
-                ? new List<int>()
-                : values[9].Split(';').Select(int.Parse).ToList();
+        // Koristi DAO pri izmjeni: prepise obicna polja i veze koje knjiga sama cuva
+        // (autori, izdavac); Kupili i ListaZelja ostaju netaknuti
+        public void PrepisiOsnovnePodatke(Knjiga drugi)
+        {
+            ISBN = drugi.ISBN;
+            Naziv = drugi.Naziv;
+            Zanr = drugi.Zanr;
+            GodinaIzdanja = drugi.GodinaIzdanja;
+            Cena = drugi.Cena;
+            BrojStrana = drugi.BrojStrana;
+            Autori = drugi.Autori;
+            Izdavac = drugi.Izdavac;
         }
 
         public override string ToString()

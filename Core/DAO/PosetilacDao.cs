@@ -15,8 +15,7 @@ namespace Core.DAO //"adresa"klase
         {
             _storage = new Storage<Posetilac>("posetioci.txt");
             _posetioci = _storage.Load();
-            //<Posetilac> kaze metodi koji tip objekta da pravi od jsona
-            //deserijalizacijac
+           
         }
 
         public List<Posetilac> GetAll() //public da je mogu zvati servisi, konzola..
@@ -56,12 +55,14 @@ namespace Core.DAO //"adresa"klase
 
         public void Update(Posetilac posetilac)
         {
-            int index = _posetioci.FindIndex(p => p.Id == posetilac.Id); //trazi na kom mjetsu u listi je element kojiz adovoljava uslov i smjesta u promejlljivu index
-            
-            if(index >= 0) //ako je posjetilac andjen
+            Posetilac? postojeci = GetById(posetilac.Id); //trazi posjetioca sa tim Id-jem
+
+            if (postojeci != null) //ako je posjetilac nadjen
             {
-                _posetioci[index] = posetilac; //zamjenimo starog novim na istom mejstu u listi
-                Save();  //upisemo odmah izmjeny u fajl
+                //ne mijenjamo objekat u listi novim, nego prepisemo polja u postojeci,
+                //da kupovine i lista zelja (i objekti koji upucuju na njega) ostanu povezani
+                postojeci.PrepisiOsnovnePodatke(posetilac);
+                Save();  //upisemo odmah izmjene u fajl
             }
         }
 

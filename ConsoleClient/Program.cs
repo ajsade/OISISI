@@ -4,24 +4,32 @@ using ConsoleClient.Controllers;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-var posetilacService = new PosetilacService(new PosetilacDao());
-//pisemo var da komapjler zakljuci tip
-//pravi DAO koji pri nastanku ucita  posetioci.json (desriajlizacijs)
-var izdavacService = new IzdavacService(new IzdavacDao());
-//predajemo servisu DAO kroz kontruktor
-//mjesto gdje sastavkjm koznolu servis dao fajl
+// 1) svaki DAO ucita svoj fajl (u fajlovima su samo ID-jevi veza)
+var posetilacDao = new PosetilacDao();
+var izdavacDao = new IzdavacDao();
+var autorDao = new AutorDao();
+var knjigaDao = new KnjigaDao();
+var kupovinaDao = new KupovinaDao();
 
-//A
-var autorService = new AutorService(new AutorDao());
-var knjigaService = new KnjigaService(new KnjigaDao());
+// 2) Povezivac ID-jeve zamijeni pravim objektima (jednom, odmah nakon ucitavanja)
+Povezivac.PoveziSve(
+    autorDao.GetAll(),
+    knjigaDao.GetAll(),
+    izdavacDao.GetAll(),
+    posetilacDao.GetAll(),
+    kupovinaDao.GetAll());
 
+// 3) servisi dobijaju DAO kroz konstruktor
+var posetilacService = new PosetilacService(posetilacDao);
+var izdavacService = new IzdavacService(izdavacDao);
+var autorService = new AutorService(autorDao);
+var knjigaService = new KnjigaService(knjigaDao, izdavacDao, autorDao);
+
+// 4) kontroleri dobijaju servis
 var posetilacController = new PosetilacController(posetilacService);
 var izdavacController = new IzdavacController(izdavacService);
-
-//A
 var autorController = new AutorController(autorService);
 var knjigaController = new KnjigaController(knjigaService);
-
 
 bool kraj = false;
 while (!kraj)
@@ -35,7 +43,7 @@ while (!kraj)
     Console.WriteLine("0. Izlaz");
     Console.Write("Izbor: ");
     string? izbor = Console.ReadLine();
-    //ceka da korisnil unese red i pritisne enter, pa vraca ono sto je on ukucao
+    //ceka da korisnik unese red i pritisne enter, pa vraca ono sto je ukucao
 
     switch (izbor)
     {
@@ -48,7 +56,6 @@ while (!kraj)
         case "3":
             autorController.Meni();
             break;
-
         case "4":
             knjigaController.Meni();
             break;
@@ -56,9 +63,7 @@ while (!kraj)
             kraj = true;
             break;
         default:
-            Console.WriteLine("Nepoznata opcija. ");
+            Console.WriteLine("Nepoznata opcija.");
             break;
     }
-
-
 }

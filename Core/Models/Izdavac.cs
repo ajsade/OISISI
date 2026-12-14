@@ -1,42 +1,55 @@
 ﻿using Core.Storage.Serialization;
+
 namespace Core.Models
 {
     public class Izdavac : ISerializable
     {
-      
-        public string Sifra { get; set; } = string.Empty;
+        public int Id { get; set; }                       // kljuc
 
-        public string Naziv {  get; set; } = string.Empty;
+        public string Sifra { get; set; } = string.Empty; // obican atribut, vise nije kljuc
 
-        public int? SefId { get; set; } //moze biti prazan
+        public string Naziv { get; set; } = string.Empty;
 
-        public List<int> AutorIds { get; set; } = new List<int>();
+        // VEZE (pravi objekti):
+        public Autor? Sef { get; set; }                   // moze biti prazan
+        public List<Knjiga> Knjige { get; set; } = new List<Knjiga>();
+        // Knjige se NE cuvaju u fajlu izdavaca, jer knjiga vec pamti svog izdavaca
+        // (Knjiga.Izdavac). Povezivac ih sam ponovo sastavi pri ucitavanju.
 
-        public List<string> KnjigaIsbns { get; set; } = new List<string>();
+        // Spisak autora se NE cuva nigdje: to su svi autori cije su knjige kod ovog izdavaca
+        // (spec 8.31), pa se uvijek izracuna iz knjiga i ne moze postati neusklasen.
+        public List<Autor> Autori
+        {
+            get { return Knjige.SelectMany(k => k.Autori).Distinct().ToList(); }
+        }
+
+        // PRIVREMENO: ID-jevi procitani iz fajla, koristi ih samo Povezivac
+        public int? UcitanSefId { get; set; }
 
         public string[] ToCSV()
         {
             return new string[]
             {
+                Id.ToString(),
                 Sifra,
                 Naziv,
-                SefId.HasValue ? SefId.Value.ToString() : "",
-                string.Join(";", AutorIds),
-                string.Join(";", KnjigaIsbns)
+                Sef != null ? Sef.Id.ToString() : (UcitanSefId.HasValue ? UcitanSefId.Value.ToString() : "")
             };
         }
 
         public void FromCSV(string[] values)
         {
-            Sifra = values[0];
-            Naziv = values[1];
-            SefId = values[2].Length == 0 ? null : int.Parse(values[2]);
-            AutorIds = values[3].Length == 0
-                ? new List<int>()
-                : values[3].Split(';').Select(x => int.Parse(x)).ToList();
-            KnjigaIsbns = values[4].Length == 0
-                ? new List<string>()
-                : values[4].Split(';').ToList();
+            Id = int.Parse(values[0]);
+            Sifra = values[1];
+            Naziv = values[2];
+            UcitanSefId = values[3].Length == 0 ? null : int.Parse(values[3]);
+        }
+
+        // Koristi DAO pri izmjeni: prepise obicna polja, a veze ostanu netaknute
+        public void PrepisiOsnovnePodatke(Izdavac drugi)
+        {
+            Sifra = drugi.Sifra;
+            Naziv = drugi.Naziv;
         }
     }
 }

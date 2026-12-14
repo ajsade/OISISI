@@ -26,14 +26,15 @@ namespace ConsoleClient.Controllers
 
             foreach (Knjiga k in knjige)
             {
-                Console.WriteLine($"ISBN: {k.ISBN}");
+                Console.WriteLine($"Id: {k.Id}");
+                Console.WriteLine($"  ISBN: {k.ISBN}");
                 Console.WriteLine($"  Naziv: {k.Naziv}");
                 Console.WriteLine($"  Zanr: {k.Zanr}");
                 Console.WriteLine($"  Godina izdanja: {k.GodinaIzdanja}");
                 Console.WriteLine($"  Cena: {k.Cena:F2}");
                 Console.WriteLine($"  Broj strana: {k.BrojStrana}");
-                Console.WriteLine($"  Izdavac: {k.SifraIzdavaca}");
-                Console.WriteLine($"  Autori (ID): {string.Join(", ", k.AutorIds)}");
+                Console.WriteLine($"  Izdavac: {(k.Izdavac != null ? k.Izdavac.Naziv : "nema")}");
+                Console.WriteLine($"  Autori: {(k.Autori.Count == 0 ? "nema" : string.Join(", ", k.Autori.Select(a => a.Ime + " " + a.Prezime)))}");
                 Console.WriteLine();
             }
         }
@@ -59,37 +60,58 @@ namespace ConsoleClient.Controllers
             }
         }
 
-        private static string ProcitajSifruIzdavaca()
+        // Id izdavaca; Enter znaci "nema izdavaca"
+        private static int? ProcitajIdIzdavaca()
         {
             while (true)
             {
-                Console.Write("Sifra izdavaca (Enter ako nema): ");
-                string sifra = Console.ReadLine()?.Trim() ?? "";
+                Console.Write("Id izdavaca (Enter ako nema): ");
+                string unos = Console.ReadLine()?.Trim() ?? "";
 
-                if (!sifra.Contains('|'))
-                    return sifra;
+                if (unos.Length == 0)
+                    return null;
 
-                Console.WriteLine("Znak | nije dozvoljen.");
+                if (int.TryParse(unos, out int id))
+                    return id;
+
+                Console.WriteLine("Neispravan Id.");
             }
         }
 
-        private Knjiga UnesiPodatke(Knjiga? postojeca = null)
+        // Id-jevi autora odvojeni zarezom, npr. 1,3; Enter znaci "nema autora"
+        private static List<int> ProcitajIdeveAutora()
+        {
+            while (true)
+            {
+                Console.Write("Id-jevi autora odvojeni zarezom (Enter ako nema): ");
+                string unos = Console.ReadLine()?.Trim() ?? "";
+
+                if (unos.Length == 0)
+                    return new List<int>();
+
+                List<int> ids = new List<int>();
+                bool ispravno = true;
+                foreach (string dio in unos.Split(','))
+                {
+                    if (int.TryParse(dio.Trim(), out int id))
+                        ids.Add(id);
+                    else
+                        ispravno = false;
+                }
+
+                if (ispravno)
+                    return ids;
+
+                Console.WriteLine("Neispravan unos, ocekujem brojeve odvojene zarezom.");
+            }
+        }
+
+        private Knjiga UnesiPodatke(int id = 0)
         {
             Knjiga knjiga = new Knjiga();
+            knjiga.Id = id;
 
-            knjiga.ISBN = postojeca?.ISBN
-                ?? Unos.ProcitajTekst("ISBN: ");
-
-            // Zadrzavamo postojece veze prilikom izmene.
-            if (postojeca != null)
-            {
-                knjiga.AutorIds = new List<int>(postojeca.AutorIds);
-                knjiga.KupiliPosetiociIds =
-                    new List<int>(postojeca.KupiliPosetiociIds);
-                knjiga.ListaZeljaPosetiociIds =
-                    new List<int>(postojeca.ListaZeljaPosetiociIds);
-            }
-
+            knjiga.ISBN = Unos.ProcitajTekst("ISBN: ");
             knjiga.Naziv = Unos.ProcitajTekst("Naziv: ");
             knjiga.Zanr = Unos.ProcitajTekst("Zanr: ");
             knjiga.GodinaIzdanja =
@@ -97,7 +119,6 @@ namespace ConsoleClient.Controllers
             knjiga.Cena = ProcitajCenu();
             knjiga.BrojStrana =
                 Unos.ProcitajCijeliBroj("Broj strana: ");
-            knjiga.SifraIzdavaca = ProcitajSifruIzdavaca();
 
             return knjiga;
         }
@@ -107,7 +128,9 @@ namespace ConsoleClient.Controllers
             Console.WriteLine("--- Nova knjiga ---");
 
             Knjiga knjiga = UnesiPodatke();
-            string? greska = _service.Add(knjiga);
+            int? izdavacId = ProcitajIdIzdavaca();
+            List<int> autorIds = ProcitajIdeveAutora();
+            string? greska = _service.Add(knjiga, izdavacId, autorIds);
 
             Console.WriteLine(greska == null
                 ? "Knjiga je dodata."
@@ -118,8 +141,8 @@ namespace ConsoleClient.Controllers
         {
             Console.WriteLine("--- Izmena knjige ---");
 
-            string isbn = Unos.ProcitajTekst("ISBN knjige: ");
-            Knjiga? knjiga = _service.GetByIsbn(isbn);
+            int id = Unos.ProcitajCijeliBroj("Id knjige: ");
+            Knjiga? knjiga = _service.GetById(id);
 
             if (knjiga == null)
             {
@@ -129,8 +152,10 @@ namespace ConsoleClient.Controllers
 
             Console.WriteLine($"Menjate: {knjiga.Naziv}");
 
-            Knjiga izmenjena = UnesiPodatke(knjiga);
-            string? greska = _service.Update(izmenjena);
+            Knjiga izmenjena = UnesiPodatke(knjiga.Id);
+            int? izdavacId = ProcitajIdIzdavaca();
+            List<int> autorIds = ProcitajIdeveAutora();
+            string? greska = _service.Update(izmenjena, izdavacId, autorIds);
 
             Console.WriteLine(greska == null
                 ? "Knjiga je izmenjena."
@@ -141,8 +166,8 @@ namespace ConsoleClient.Controllers
         {
             Console.WriteLine("--- Brisanje knjige ---");
 
-            string isbn = Unos.ProcitajTekst("ISBN knjige: ");
-            Knjiga? knjiga = _service.GetByIsbn(isbn);
+            int id = Unos.ProcitajCijeliBroj("Id knjige: ");
+            Knjiga? knjiga = _service.GetById(id);
 
             if (knjiga == null)
             {
@@ -159,7 +184,7 @@ namespace ConsoleClient.Controllers
                 return;
             }
 
-            Console.WriteLine(_service.Delete(isbn)
+            Console.WriteLine(_service.Delete(id)
                 ? "Knjiga je obrisana."
                 : "Brisanje nije uspelo.");
         }

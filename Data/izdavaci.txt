@@ -1,2 +1,2 @@
-LAG|Laguna|||
-FTN|Fakultet tehnickih nauka|||
+1|LAG|Laguna|
+2|FTN|Fakultet tehnickih nauka|

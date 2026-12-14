@@ -38,11 +38,12 @@ namespace Core.DAO
 
         public void Update(Autor autor)
         {
-            int index = _autori.FindIndex(a => a.Id == autor.Id);
+            Autor? postojeci = GetById(autor.Id);
 
-            if (index >= 0)
+            if (postojeci != null)
             {
-                _autori[index] = autor;
+                // prepisemo polja u postojeci objekat, da knjige koje upucuju na njega ostanu povezane
+                postojeci.PrepisiOsnovnePodatke(autor);
                 Save();
             }
         }

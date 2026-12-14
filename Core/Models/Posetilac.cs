@@ -1,16 +1,16 @@
 ﻿using System.Globalization;
 using Core.Storage.Serialization;
+using Core.Utils;
 namespace Core.Models
 {
     public class Posetilac : ISerializable
     {
-        public int Id { get; set; } //dodala sam ga kao neki primarni kljuc,
-                                    //jedinstveno se prepoznaje posjetilac
+        public int Id { get; set; } // kljuc, jedinstveno prepoznaje posjetioca
         public string Ime { get; set; } = string.Empty;
         public string Prezime { get; set; } = string.Empty;
 
         public DateTime DatumRodjenja { get; set; }
-        
+
         public Adresa Adresa { get; set; } = new Adresa();
 
         public string KontaktTelefon { get; set; } = string.Empty;
@@ -25,9 +25,15 @@ namespace Core.Models
 
         public double ProsecnaOcena { get; set; }
 
-        public List<string> ListaZelja { get; set; } = new List<string>();
+        // VEZE (pravi objekti):
+        public List<Knjiga> ListaZelja { get; set; } = new List<Knjiga>();
 
         public List<Kupovina> Kupovine { get; set; } = new List<Kupovina>();
+        // Kupovine se NE cuvaju u fajlu posetioca, jer kupovina vec pamti posetioca
+        // (Kupovina.Posetilac). Povezivac ih sam ponovo sastavi pri ucitavanju.
+
+        // PRIVREMENO: ID-jevi knjiga sa liste zelja procitani iz fajla, koristi ih samo Povezivac
+        public List<int> UcitanaListaZeljaIds { get; set; } = new List<int>();
 
         public string[] ToCSV()
         {
@@ -47,7 +53,7 @@ namespace Core.Models
                 TrenutnaGodinaClanstva.ToString(),
                 Status.ToString(),
                 ProsecnaOcena.ToString(CultureInfo.InvariantCulture),
-                string.Join(";", ListaZelja)
+                Ids.Spoji(ListaZelja.Select(k => k.Id))
             };
         }
 
@@ -72,8 +78,21 @@ namespace Core.Models
             TrenutnaGodinaClanstva = int.Parse(values[11]);
             Status = Enum.Parse<StatusPosetioca>(values[12]);
             ProsecnaOcena = double.Parse(values[13], CultureInfo.InvariantCulture);
-            ListaZelja = values[14].Length == 0 ? new List<string>() : values[14].Split(';').ToList();
+            UcitanaListaZeljaIds = Ids.Razdvoji(values[14]);
+        }
+
+        // Koristi DAO pri izmjeni: prepise obicna polja, a veze (kupovine, lista zelja) ostanu netaknute
+        public void PrepisiOsnovnePodatke(Posetilac drugi)
+        {
+            BrojClanskeKarte = drugi.BrojClanskeKarte;
+            Ime = drugi.Ime;
+            Prezime = drugi.Prezime;
+            DatumRodjenja = drugi.DatumRodjenja;
+            Adresa = drugi.Adresa;
+            KontaktTelefon = drugi.KontaktTelefon;
+            Email = drugi.Email;
+            TrenutnaGodinaClanstva = drugi.TrenutnaGodinaClanstva;
+            Status = drugi.Status;
         }
     }
-
 }

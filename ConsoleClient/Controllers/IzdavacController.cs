@@ -9,18 +9,18 @@ namespace ConsoleClient.Controllers
         private readonly IzdavacService _service;
 
         //konstruktor prima servis izvana i cuva ga u _service
-        //controller zna sammo za servis, nikada za DAO
+        //controller zna samo za servis, nikada za DAO
         public IzdavacController(IzdavacService service)
         {
             _service = service;
         }
 
         public void PrikaziSve()
-            //trazi od posjetioca sve izdavace
+        //trazi od servisa sve izdavace
         {
             List<Izdavac> izdavaci = _service.GetAll();
 
-            if(izdavaci.Count == 0)
+            if (izdavaci.Count == 0)
             {
                 Console.WriteLine("Nema izdavaca.");
                 //ako ih nema prekida se metoda
@@ -29,11 +29,12 @@ namespace ConsoleClient.Controllers
 
             foreach (Izdavac i in izdavaci)
             {
-                Console.WriteLine($"Sifra: {i.Sifra}");
+                Console.WriteLine($"Id: {i.Id}");
+                Console.WriteLine($"  Sifra: {i.Sifra}");
                 Console.WriteLine($"  Naziv: {i.Naziv}");
-                Console.WriteLine($"  Sef (Id autora): {(i.SefId.HasValue ? i.SefId.Value.ToString() : "nije postavljen")}");
-                Console.WriteLine($"  Broj autora: {i.AutorIds.Count}");
-                Console.WriteLine($"  Broj knjiga: {i.KnjigaIsbns.Count}");
+                Console.WriteLine($"  Sef: {(i.Sef != null ? i.Sef.Ime + " " + i.Sef.Prezime : "nije postavljen")}");
+                Console.WriteLine($"  Broj autora: {i.Autori.Count}");
+                Console.WriteLine($"  Broj knjiga: {i.Knjige.Count}");
                 Console.WriteLine();
             }
         }
@@ -61,14 +62,12 @@ namespace ConsoleClient.Controllers
         {
             Console.WriteLine("--- Izmjena izdavaca ---");
 
-            string sifra = Unos.ProcitajTekst("Sifra izdavaca: ");
-            Izdavac? izdavac = _service.GetBySifra(sifra);
+            int id = Unos.ProcitajCijeliBroj("Id izdavaca: ");
+            Izdavac? izdavac = _service.GetById(id);
             //vraca isti objekat koji zivi u listi u DAO-u
             //Da ga mijenjamo direktno, a servis zatim odbije izmjenu,
-             //   memorija bi ipak već imala promjenu.Zato pravimo izmijenjen, a
-              //  stari ostaje netaknut dok servis ne odobri.
-
-
+            //memorija bi ipak vec imala promjenu. Zato pravimo izmijenjen, a
+            //stari ostaje netaknut dok servis ne odobri.
 
             if (izdavac == null)
             {
@@ -78,19 +77,17 @@ namespace ConsoleClient.Controllers
 
             Console.WriteLine($"Mijenjate: {izdavac.Naziv}");
 
-            //sifra mora ostati ista jer po jjoj update u dao nalazi koga da zamijeni
+            //Id mora ostati isti jer po njemu dao nalazi koga da izmijeni
+            //(sef i knjige se ne diraju: dao ih cuva na postojecem objektu)
             Izdavac izmijenjen = new Izdavac();
-            izmijenjen.Sifra = izdavac.Sifra;
-            izmijenjen.SefId = izdavac.SefId;
-            izmijenjen.AutorIds = izdavac.AutorIds;
-            izmijenjen.KnjigaIsbns = izdavac.KnjigaIsbns;
+            izmijenjen.Id = izdavac.Id;
 
+            izmijenjen.Sifra = Unos.ProcitajTekst("Sifra: ");
             izmijenjen.Naziv = Unos.ProcitajTekst("Naziv: ");
-            //cita naziv
 
             string? greska = _service.Update(izmijenjen);
-            //salje servisu a servis provjeri da nizv nije parazn i da izdavac s tom sifron postoji
-            //pa tek onda zove dao
+            //salje servisu, a servis provjeri da naziv i sifra nisu prazni, da je sifra
+            //jedinstvena i da izdavac postoji, pa tek onda zove dao
             if (greska != null)
             {
                 Console.WriteLine("Greska: " + greska);
@@ -104,16 +101,15 @@ namespace ConsoleClient.Controllers
         {
             Console.WriteLine("--- Brisanje izdavaca ---");
 
-            string sifra = Unos.ProcitajTekst("Sifra izdavaca: ");
-            //pronadje izdavac preko servisa
-            Izdavac? izdavac = _service.GetBySifra(sifra);
+            int id = Unos.ProcitajCijeliBroj("Id izdavaca: ");
+            //pronadje izdavaca preko servisa
+            Izdavac? izdavac = _service.GetById(id);
 
             if (izdavac == null)
             {
                 Console.WriteLine("Izdavac nije pronadjen.");
                 return;
             }
-
 
             bool potvrda = Unos.ProcitajDaNe($"Da li ste sigurni da zelite da obrisete {izdavac.Naziv}?");
 
@@ -123,8 +119,8 @@ namespace ConsoleClient.Controllers
                 return;
             }
 
-            bool obrisan = _service.Delete(sifra);
-        
+            bool obrisan = _service.Delete(id);
+
             if (obrisan)
             {
                 Console.WriteLine("Izdavac je obrisan.");
@@ -173,6 +169,5 @@ namespace ConsoleClient.Controllers
                 }
             }
         }
-
     }
 }

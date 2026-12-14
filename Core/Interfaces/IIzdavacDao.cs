@@ -5,9 +5,9 @@ namespace Core.Interfaces
     public interface IIzdavacDao
     {
         List<Izdavac> GetAll();
-        Izdavac? GetBySifra(string sifra);
+        Izdavac? GetById(int id);
         void Add(Izdavac izdavac);
         void Update(Izdavac izdavac);
-        bool Delete(string sifra);
+        bool Delete(int id);
     }
 }

@@ -103,9 +103,7 @@ namespace ConsoleClient.Controllers
             //novi objekat mora imati isti id,jer po njemu dao zna koga miejnja u listi, da update ne bi mislio da je neki drugi
 
             izmijenjen.Id = posetilac.Id;
-            izmijenjen.ProsecnaOcena = posetilac.ProsecnaOcena; //prepisujemo
-            izmijenjen.Kupovine = posetilac.Kupovine;
-            izmijenjen.ListaZelja = posetilac.ListaZelja;
+            //prosjecna ocjena, kupovine i lista zelja ostaju na postojecem objektu (dao ih ne dira)
 
 
             //polja koja unosi referent se citaju preko Unosa, isto kao pri dodavanju

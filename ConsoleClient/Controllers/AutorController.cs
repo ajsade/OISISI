@@ -33,18 +33,15 @@ namespace ConsoleClient.Controllers
                 Console.WriteLine($"  E-mail: {a.Email}");
                 Console.WriteLine($"  Broj licne karte: {a.BrojLicneKarte}");
                 Console.WriteLine($"  Godine iskustva: {a.GodineIskustva}");
-                Console.WriteLine($"  ISBN knjiga: {string.Join(", ", a.ISBNKnjiga)}");
+                Console.WriteLine($"  Knjige: {(a.Knjige.Count == 0 ? "nema" : string.Join(", ", a.Knjige.Select(k => k.Naziv)))}");
                 Console.WriteLine();
             }
         }
 
-        private Autor UnesiPodatke(int id = 0, List<string>? knjige = null)
+        private Autor UnesiPodatke(int id = 0)
         {
             Autor autor = new Autor();
             autor.Id = id;
-            autor.ISBNKnjiga = knjige == null
-                ? new List<string>()
-                : new List<string>(knjige);
 
             autor.Ime = Unos.ProcitajTekst("Ime: ");
             autor.Prezime = Unos.ProcitajTekst("Prezime: ");
@@ -90,7 +87,7 @@ namespace ConsoleClient.Controllers
 
             Console.WriteLine($"Menjate: {autor.Ime} {autor.Prezime}");
 
-            Autor izmenjen = UnesiPodatke(autor.Id, autor.ISBNKnjiga);
+            Autor izmenjen = UnesiPodatke(autor.Id);
             string? greska = _service.Update(izmenjen);
 
             Console.WriteLine(greska == null
