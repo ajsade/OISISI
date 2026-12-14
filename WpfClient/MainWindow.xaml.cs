@@ -1,24 +1,120 @@
-﻿using System.Text;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using System.Windows.Threading;
 
 namespace WpfClient
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
+        // tajmer koji svake sekunde osvjezi sat u status baru
+        private readonly DispatcherTimer _sat = new DispatcherTimer();
+
         public MainWindow()
         {
             InitializeComponent();
+
+            // prozor zauzima 3/4 sirine i visine ekrana (centriranje je u XAML-u)
+            Width = SystemParameters.PrimaryScreenWidth * 0.75;
+            Height = SystemParameters.PrimaryScreenHeight * 0.75;
+
+            _sat.Interval = TimeSpan.FromSeconds(1);
+            _sat.Tick += (s, e) => OsvjeziDatumIVrijeme();
+            _sat.Start();
+
+            OsvjeziDatumIVrijeme();
+            OsvjeziNazivTaba();
+        }
+
+        // ---------- status bar ----------
+
+        private void OsvjeziDatumIVrijeme()
+        {
+            DateTime sada = DateTime.Now;
+            DatumTextBlock.Text = sada.ToString("dd.MM.yyyy.");
+            VrijemeTextBlock.Text = sada.ToString("HH:mm:ss");
+        }
+
+        private void OsvjeziNazivTaba()
+        {
+            if (TabTextBlock == null)
+            {
+                return; // SelectionChanged se moze pozvati prije nego sto je prozor sklopljen
+            }
+
+            if (GlavniTabControl.SelectedItem is TabItem tab)
+            {
+                TabTextBlock.Text = tab.Header?.ToString() ?? "";
+            }
+        }
+
+        private void GlavniTabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            // ovaj dogadjaj stize i iz kontrola unutar taba, pa gledamo samo izbor taba
+            if (e.Source == GlavniTabControl)
+            {
+                OsvjeziNazivTaba();
+            }
+        }
+
+        // ---------- File ----------
+
+        private void Novi_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            // popunjava se kad se naprave dijalozi za dodavanje
+        }
+
+        private void Sacuvaj_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            // popunjava se u zavrsnoj fazi
+        }
+
+        private void OtvoriPosetioce_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            GlavniTabControl.SelectedItem = PosetiociTab;
+        }
+
+        private void OtvoriKnjige_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            GlavniTabControl.SelectedItem = KnjigeTab;
+        }
+
+        private void OtvoriAutore_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            GlavniTabControl.SelectedItem = AutoriTab;
+        }
+
+        private void OtvoriIzdavace_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            // prozor za izdavace radi se u zavrsnoj fazi
+        }
+
+        private void Zatvori_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            Close();
+        }
+
+        // ---------- Edit ----------
+
+        private void Izmijeni_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            // popunjava se kad se naprave dijalozi za izmjenu
+        }
+
+        private void Obrisi_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            // popunjava se kad se napravi brisanje
+        }
+
+        // ---------- Help ----------
+
+        private void ODijalogu_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            MessageBox.Show(
+                "Sajam knjiga\nVerzija 1.0\n\nAplikacija za administraciju sajma knjiga.",
+                "About",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
         }
     }
 }
