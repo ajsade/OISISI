@@ -1,21 +1,25 @@
 ﻿using Core.Interfaces; //zbog interfejsa kog klasa implementira
 using Core.Models;  //treba nam zbog posjetioca
+using Core.Observer; //zbog Subject-a koji obavjestava prozore o promjenama
 using Core.Storage;
 
 namespace Core.DAO //"adresa"klase
 {
     public class PosetilacDao : IPosetilacDao //implementira ovaj interfejs
     {
-        
+
         private readonly List<Posetilac> _posetioci;
         private readonly Storage<Posetilac> _storage;
         //lista sa objektima tipa Posjetilac, _posetioci je ime promjelnjive
+
+        public Subject Subject { get; } = new Subject();
+        //prozori se prijavljuju na njega, a mi ih obavijestimo poslije svake promjene
 
         public PosetilacDao() //kontruktor, priprema listu
         {
             _storage = new Storage<Posetilac>("posetioci.txt");
             _posetioci = _storage.Load();
-           
+
         }
 
         public List<Posetilac> GetAll() //public da je mogu zvati servisi, konzola..
@@ -23,7 +27,7 @@ namespace Core.DAO //"adresa"klase
             return new List<Posetilac>(_posetioci); //pravi se kopija da neko izvana ne bi slucajno obrisao
                                                     //ili dodao nesto u nasu internu listu, mimo adda i deletea
         }
-        public Posetilac? GetById (int id)//vrati jednog ili nijednog(u slucaju null)posjetioca
+        public Posetilac? GetById(int id)//vrati jednog ili nijednog(u slucaju null)posjetioca
         {
             return _posetioci.FirstOrDefault(p => p.Id == id);
             //prodji kroz listu i daj prvog koji zadovoljava uslov, a ako ne
@@ -34,13 +38,13 @@ namespace Core.DAO //"adresa"klase
         private void Save()
         {
             _storage.Save(_posetioci);
-           
+
         }
 
         public void Add(Posetilac posetilac) //primi jednog posjetioca kog konza napravi iz unosa
         {
             int noviId = 1; //napravimo prom za novi id i setujemo je na 1, za prvog posjetioca
-            if(_posetioci.Count > 0)//ako lista nije prazna
+            if (_posetioci.Count > 0)//ako lista nije prazna
             {
                 noviId = _posetioci.Max(p => p.Id) + 1;
                 //max trazi najveci id u listi, ako je najveci 5 dodamo
@@ -51,6 +55,7 @@ namespace Core.DAO //"adresa"klase
             _posetioci.Add(posetilac); //metoda liste koja dodaje posjetioca na kraj nase liste u memoriji
             Save(); //odmah upise cijeli listu u fajl, pa se nista ne gubi i da se program
                     //iznenada ugasi
+            Subject.NotifyObservers(); //javimo prozorima da se lista promijenila
         }
 
         public void Update(Posetilac posetilac)
@@ -63,6 +68,7 @@ namespace Core.DAO //"adresa"klase
                 //da kupovine i lista zelja (i objekti koji upucuju na njega) ostanu povezani
                 postojeci.PrepisiOsnovnePodatke(posetilac);
                 Save();  //upisemo odmah izmjene u fajl
+                Subject.NotifyObservers(); //javimo prozorima da se lista promijenila
             }
         }
 
@@ -76,6 +82,7 @@ namespace Core.DAO //"adresa"klase
 
             _posetioci.Remove(posetilac); //izbacuje tog psojetyioca iz liste u memoriji. Remove pripada lsiti
             Save(); //upisuje listu u fajl, bez tog obrisanog posjetioca
+            Subject.NotifyObservers(); //javimo prozorima da se lista promijenila
             return true; //javlja da je brisanje uspjelo
         }
     }

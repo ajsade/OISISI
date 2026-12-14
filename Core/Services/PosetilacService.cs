@@ -1,5 +1,6 @@
 ﻿using Core.Interfaces; //zbog iposetilacdao
-using Core.Models; 
+using Core.Models;
+using Core.Observer;
 
 namespace Core.Services
 {
@@ -25,7 +26,13 @@ namespace Core.Services
             return _dao.GetById(id);
         }
         //postoje da konzola ne ragovara sa dao, nego sevrisom samo
-         
+
+        public void Subscribe(IObserver observer)
+        //prozor se prijavljuje preko servisa, ne zna za DAO.
+        //Kad se lista posetilaca promijeni, DAO pozove Update() na prijavljenom prozoru
+        {
+            _dao.Subject.Subscribe(observer);
+        }
         public string? Add(Posetilac posetilac)  //vraca poruku o gresci, ako vrati null sve je u redu
         {
             string? greska = Validiraj(posetilac);
