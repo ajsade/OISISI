@@ -93,9 +93,38 @@
             </MenuItem>
         </Menu>
 
-        <!-- Toolbar (#toolbar): prazno mjesto, sadrzaj dodaje student 2 -->
+        <!-- Toolbar (#toolbar): -->
         <ToolBarTray DockPanel.Dock="Top">
-            <ToolBar x:Name="GlavniToolBar" />
+            <ToolBar x:Name="GlavniToolBar">
+
+                <Button Command="{x:Static local:Komande.Novi}"
+                ToolTip="Dodaj novi entitet">
+                    <TextBlock Text="&#xE710;" FontFamily="Segoe MDL2 Assets"/>
+                </Button>
+
+                <Button Command="{x:Static local:Komande.Izmijeni}"
+                ToolTip="Izmeni izabrani entitet">
+                    <TextBlock Text="&#xE70F;" FontFamily="Segoe MDL2 Assets"/>
+                </Button>
+
+                <Button Command="{x:Static local:Komande.Obrisi}"
+                ToolTip="Obriši izabrani entitet">
+                    <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets"/>
+                </Button>
+
+                <Separator/>
+
+                <TextBox x:Name="PretragaTextBox"
+                 Width="180"
+                 ToolTip="Unesite kriterijum pretrage"/>
+
+                <Button x:Name="PretraziButton"
+                ToolTip="Pretraži"
+                IsEnabled="False">
+                    <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets"/>
+                </Button>
+
+            </ToolBar>
         </ToolBarTray>
 
         <!-- Status bar (#status_bar): datum, vrijeme, naziv aplikacije, naziv otvorenog taba -->
