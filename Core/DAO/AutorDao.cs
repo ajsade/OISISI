@@ -1,6 +1,7 @@
 ﻿using Core.Interfaces;
 using Core.Models;
 using Core.Storage;
+using Core.Observer;
 
 namespace Core.DAO
 {
@@ -25,6 +26,9 @@ namespace Core.DAO
             return _autori.FirstOrDefault(a => a.Id == id);
         }
 
+        // Po uzoru na CRUDExample, vezbe 6.
+        public Subject Subject { get; } = new Subject();
+
         public void Add(Autor autor)
         {
             int noviId = _autori.Count == 0
@@ -34,6 +38,7 @@ namespace Core.DAO
             autor.Id = noviId;
             _autori.Add(autor);
             Save();
+            Subject.NotifyObservers();
         }
 
         public void Update(Autor autor)
@@ -45,6 +50,7 @@ namespace Core.DAO
                 // prepisemo polja u postojeci objekat, da knjige koje upucuju na njega ostanu povezane
                 postojeci.PrepisiOsnovnePodatke(autor);
                 Save();
+                Subject.NotifyObservers();
             }
         }
 
@@ -57,6 +63,7 @@ namespace Core.DAO
 
             _autori.Remove(autor);
             Save();
+            Subject.NotifyObservers();
             return true;
         }
 

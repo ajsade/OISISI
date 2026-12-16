@@ -1,0 +1,39 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using Core.DAO;
+using Core.Models;
+using Core.Observer;
+using Core.Services;
+using System.Collections.Generic;
+
+namespace WpfClient.Controllers
+{
+    // Po uzoru na VehicleController.cs iz MVCExample, vezbe 7.
+    public class AutorController
+    {
+        private readonly AutorDao _dao;
+        private readonly AutorService _service;
+
+        public AutorController(AutorDao dao)
+        {
+            _dao = dao;
+            _service = new AutorService(dao);
+        }
+
+        public List<Autor> GetAll()
+        {
+            return _service.GetAll();
+        }
+
+        public void Subscribe(IObserver observer)
+        {
+            _dao.Subject.Subscribe(observer);
+        }
+
+        public void Unsubscribe(IObserver observer)
+        {
+            _dao.Subject.Unsubscribe(observer);
+        }
+    }
+}

@@ -2,6 +2,8 @@
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
+using Core.DAO;
+using WpfClient.Controllers;
 
 namespace WpfClient
 {
@@ -10,9 +12,15 @@ namespace WpfClient
         // tajmer koji svake sekunde osvjezi sat u status baru
         private readonly DispatcherTimer _sat = new DispatcherTimer();
 
+        private readonly AutorDao _autorDao = new AutorDao();
+        private readonly AutorController _autorController;
+
         public MainWindow()
         {
             InitializeComponent();
+           
+            _autorController = new AutorController(_autorDao);
+            AutoriPanel.PostaviKontroler(_autorController);
 
             // prozor zauzima 3/4 sirine i visine ekrana (centriranje je u XAML-u)
             Width = SystemParameters.PrimaryScreenWidth * 0.75;

@@ -123,7 +123,7 @@
                 <views:PosetiociView />
             </TabItem>
             <TabItem x:Name="AutoriTab" Header="Autori">
-                <views:AutoriView />
+                <views:AutoriView x:Name="AutoriPanel"/>
             </TabItem>
             <TabItem x:Name="KnjigeTab" Header="Knjige">
                 <views:KnjigeView />
