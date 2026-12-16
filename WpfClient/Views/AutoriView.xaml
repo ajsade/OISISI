@@ -5,10 +5,27 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-        <TextBlock Text="Autori"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   FontSize="24" />
-    </Grid>
+    <!-- Po uzoru na MVCExample, vezbe 7. -->
+    <DataGrid x:Name="AutoriDataGrid"
+          ItemsSource="{Binding Autori}"
+          SelectedItem="{Binding IzabraniAutor, Mode=TwoWay}"
+          AutoGenerateColumns="False"
+          SelectionMode="Single"
+          IsReadOnly="True"
+          CanUserAddRows="False">
+
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="Ime"
+                            Binding="{Binding Ime}" Width="*"/>
+            <DataGridTextColumn Header="Prezime"
+                            Binding="{Binding Prezime}" Width="*"/>
+            <DataGridTextColumn Header="Broj lične karte"
+                            Binding="{Binding BrojLicneKarte}" Width="*"/>
+            <DataGridTextColumn Header="Datum rođenja"
+                            Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}" Width="*"/>
+            <DataGridTextColumn Header="E-mail"
+                            Binding="{Binding Email}" Width="*"/>
+        </DataGrid.Columns>
+
+    </DataGrid>
 </UserControl>
