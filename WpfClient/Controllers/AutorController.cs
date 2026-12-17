@@ -35,5 +35,10 @@ namespace WpfClient.Controllers
         {
             _dao.Subject.Unsubscribe(observer);
         }
+
+        public string? Add(Autor autor)
+        {
+            return _service.Add(autor);
+        }
     }
 }

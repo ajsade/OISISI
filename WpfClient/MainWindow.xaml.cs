@@ -5,6 +5,7 @@ using System.Windows.Threading;
 using Core.DAO;
 using WpfClient.Controllers;
 using Core.Services;
+using WpfClient.Views;
 
 namespace WpfClient
 {
@@ -82,7 +83,12 @@ namespace WpfClient
 
         private void Novi_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            // popunjava se kad se naprave dijalozi za dodavanje
+            if (GlavniTabControl.SelectedItem == AutoriTab)
+            {
+                DodajAutora dijalog = new DodajAutora(_autorController);
+                dijalog.Owner = this;
+                dijalog.ShowDialog();
+            }
         }
 
         private void Sacuvaj_Executed(object sender, ExecutedRoutedEventArgs e)
