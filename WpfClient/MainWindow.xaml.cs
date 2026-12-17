@@ -125,7 +125,24 @@ namespace WpfClient
 
         private void Izmijeni_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            // popunjava se kad se naprave dijalozi za izmjenu
+            if (GlavniTabControl.SelectedItem == AutoriTab)
+            {
+                if (AutoriPanel.IzabraniAutor == null)
+                {
+                    MessageBox.Show("Izaberite autora za izmenu.");
+                    return;
+                }
+
+                var autor = _autorController.GetById(
+                    AutoriPanel.IzabraniAutor.Id);
+
+                if (autor == null)
+                    return;
+
+                DodajAutora dijalog = new DodajAutora(_autorController, autor);
+                dijalog.Owner = this;
+                dijalog.ShowDialog();
+            }
         }
 
         private void Obrisi_Executed(object sender, ExecutedRoutedEventArgs e)
