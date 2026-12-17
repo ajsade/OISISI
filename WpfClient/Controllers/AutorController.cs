@@ -40,5 +40,15 @@ namespace WpfClient.Controllers
         {
             return _service.Add(autor);
         }
+
+        public Autor? GetById(int id)
+        {
+            return _service.GetById(id);
+        }
+
+        public string? Update(Autor autor)
+        {
+            return _service.Update(autor);
+        }
     }
 }

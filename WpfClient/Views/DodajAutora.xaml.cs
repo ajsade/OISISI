@@ -22,10 +22,22 @@ namespace WpfClient.Views
 
         private readonly AutorController _controller;
 
-        public DodajAutora(AutorController controller)
+        private readonly bool _izmena;
+
+        public DodajAutora(AutorController controller,
+                   Core.Models.Autor? autor = null)
         {
             InitializeComponent();
+
             _controller = controller;
+            _izmena = autor != null;
+
+            if (autor != null)
+            {
+                Autor = new AutorDTO(autor);
+                Title = "Izmena autora";
+            }
+
             DataContext = this;
         }
 
@@ -34,7 +46,12 @@ namespace WpfClient.Views
             if (!Autor.IsValid)
                 return;
 
-            string? greska = _controller.Add(Autor.ToAutor());
+            string? greska;
+
+            if (_izmena)
+                greska = _controller.Update(Autor.ToAutor());
+            else
+                greska = _controller.Add(Autor.ToAutor());
 
             if (greska != null)
             {
