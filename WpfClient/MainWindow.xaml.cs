@@ -4,6 +4,7 @@ using System.Windows.Input;
 using System.Windows.Threading;
 using Core.DAO;
 using WpfClient.Controllers;
+using Core.Services;
 
 namespace WpfClient
 {
@@ -13,12 +14,24 @@ namespace WpfClient
         private readonly DispatcherTimer _sat = new DispatcherTimer();
 
         private readonly AutorDao _autorDao = new AutorDao();
+        private readonly KnjigaDao _knjigaDao = new KnjigaDao();
+        private readonly IzdavacDao _izdavacDao = new IzdavacDao();
+        private readonly PosetilacDao _posetilacDao = new PosetilacDao();
+        private readonly KupovinaDao _kupovinaDao = new KupovinaDao();
         private readonly AutorController _autorController;
 
         public MainWindow()
         {
             InitializeComponent();
-           
+
+            // Povezivanje ucitanih entiteta po uzoru na ConsoleClient.
+            Povezivac.PoveziSve(
+                _autorDao.GetAll(),
+                _knjigaDao.GetAll(),
+                _izdavacDao.GetAll(),
+                _posetilacDao.GetAll(),
+                _kupovinaDao.GetAll());
+
             _autorController = new AutorController(_autorDao);
             AutoriPanel.PostaviKontroler(_autorController);
 
