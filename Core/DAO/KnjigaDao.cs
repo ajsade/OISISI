@@ -1,6 +1,7 @@
 ﻿using Core.Interfaces;
 using Core.Models;
 using Core.Storage;
+using Core.Observer;
 
 namespace Core.DAO
 {
@@ -8,6 +9,9 @@ namespace Core.DAO
     {
         private readonly List<Knjiga> _knjige;
         private readonly Storage<Knjiga> _storage;
+
+        // Po uzoru na CRUDExample, vezbe 6.
+        public Subject Subject { get; } = new Subject();
 
         public KnjigaDao()
         {
@@ -35,6 +39,7 @@ namespace Core.DAO
             knjiga.Id = _knjige.Count == 0 ? 1 : _knjige.Max(k => k.Id) + 1;
             _knjige.Add(knjiga);
             Save();
+            Subject.NotifyObservers();
         }
 
         public void Update(Knjiga knjiga)
@@ -46,6 +51,7 @@ namespace Core.DAO
                 // prepisemo polja u postojeci objekat, da kupovine i liste zelja ostanu povezani
                 postojeca.PrepisiOsnovnePodatke(knjiga);
                 Save();
+                Subject.NotifyObservers();
             }
         }
 
@@ -58,6 +64,7 @@ namespace Core.DAO
 
             _knjige.Remove(knjiga);
             Save();
+            Subject.NotifyObservers();
             return true;
         }
 

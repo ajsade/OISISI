@@ -21,6 +21,8 @@ namespace WpfClient
         private readonly KupovinaDao _kupovinaDao = new KupovinaDao();
         private readonly AutorController _autorController;
 
+        private readonly KnjigaController _knjigaController;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -35,6 +37,9 @@ namespace WpfClient
 
             _autorController = new AutorController(_autorDao);
             AutoriPanel.PostaviKontroler(_autorController);
+
+            _knjigaController = new KnjigaController(_knjigaDao, _izdavacDao, _autorDao);
+            KnjigePanel.PostaviKontroler(_knjigaController);
 
             // prozor zauzima 3/4 sirine i visine ekrana (centriranje je u XAML-u)
             Width = SystemParameters.PrimaryScreenWidth * 0.75;

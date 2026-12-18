@@ -6,9 +6,28 @@
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <TextBlock Text="Knjige"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   FontSize="24" />
+        <!-- Po uzoru na MVCExample, vezbe 7. -->
+        <DataGrid x:Name="KnjigeDataGrid"
+          ItemsSource="{Binding Knjige}"
+          SelectedItem="{Binding IzabranaKnjiga, Mode=TwoWay}"
+          AutoGenerateColumns="False"
+          SelectionMode="Single"
+          IsReadOnly="True"
+          CanUserAddRows="False">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ISBN"
+                            Binding="{Binding ISBN}" Width="*"/>
+                <DataGridTextColumn Header="Naziv"
+                            Binding="{Binding Naziv}" Width="*"/>
+                <DataGridTextColumn Header="Cena"
+                            Binding="{Binding Cena, StringFormat=F2}" Width="*"/>
+                <DataGridTextColumn Header="Godina izdanja"
+                            Binding="{Binding GodinaIzdanja}" Width="*"/>
+                <DataGridTextColumn Header="Žanr"
+                            Binding="{Binding Zanr}" Width="*"/>
+            </DataGrid.Columns>
+
+        </DataGrid>
     </Grid>
 </UserControl>

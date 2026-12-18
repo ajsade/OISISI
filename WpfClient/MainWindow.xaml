@@ -155,7 +155,7 @@
                 <views:AutoriView x:Name="AutoriPanel"/>
             </TabItem>
             <TabItem x:Name="KnjigeTab" Header="Knjige">
-                <views:KnjigeView />
+                <views:KnjigeView x:Name="KnjigePanel"/>
             </TabItem>
         </TabControl>
 
