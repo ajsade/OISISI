@@ -3,9 +3,11 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 using Core.DAO;
-using WpfClient.Controllers;
 using Core.Services;
+using WpfClient.Controllers;
+using WpfClient.DTO;
 using WpfClient.Views;
+using WpfClient.DTO;
 
 namespace WpfClient
 {
@@ -99,6 +101,12 @@ namespace WpfClient
                 dijalog.Owner = this;
                 dijalog.ShowDialog();
             }
+            else if (GlavniTabControl.SelectedItem == PosetiociTab)
+            {
+                DodajPosetioca dijalog = new DodajPosetioca(_posetilacController);
+                dijalog.Owner = this;
+                dijalog.ShowDialog();
+            }
         }
 
         private void Sacuvaj_Executed(object sender, ExecutedRoutedEventArgs e)
@@ -153,11 +161,50 @@ namespace WpfClient
                 dijalog.Owner = this;
                 dijalog.ShowDialog();
             }
+            else if (GlavniTabControl.SelectedItem == PosetiociTab)
+            {
+                if (PosetiociPanel.IzabraniPosetilac == null)
+                {
+                    MessageBox.Show("Izaberite posetioca za izmjenu.");
+                    return;
+                }
+
+                var posetilac = _posetilacController.GetById(
+                    PosetiociPanel.IzabraniPosetilac.Id);
+
+                if (posetilac == null)
+                    return;
+
+                DodajPosetioca dijalog = new DodajPosetioca(_posetilacController, posetilac);
+                dijalog.Owner = this;
+                dijalog.ShowDialog();
+            }
         }
 
         private void Obrisi_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            // popunjava se kad se napravi brisanje
+            if (GlavniTabControl.SelectedItem == PosetiociTab)
+            {
+                if (PosetiociPanel.IzabraniPosetilac == null)
+                {
+                    MessageBox.Show("Izaberite posetioca za brisanje.");
+                    return;
+                }
+
+                PosetilacDTO izabrani = PosetiociPanel.IzabraniPosetilac;
+
+                MessageBoxResult odgovor = MessageBox.Show(
+                    "Da li ste sigurni da želite da obrišete posetioca "
+                        + izabrani.Ime + " " + izabrani.Prezime + "?",
+                    "Brisanje posetioca",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+
+                if (odgovor == MessageBoxResult.Yes)
+                {
+                    _posetilacController.Delete(izabrani.Id);
+                }
+            }
         }
 
         // ---------- Help ----------
