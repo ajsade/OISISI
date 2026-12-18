@@ -107,6 +107,12 @@ namespace WpfClient
                 dijalog.Owner = this;
                 dijalog.ShowDialog();
             }
+            else if (GlavniTabControl.SelectedItem == KnjigeTab)
+            {
+                DodajKnjigu dijalog = new DodajKnjigu(_knjigaController);
+                dijalog.Owner = this;
+                dijalog.ShowDialog();
+            }
         }
 
         private void Sacuvaj_Executed(object sender, ExecutedRoutedEventArgs e)
@@ -176,6 +182,24 @@ namespace WpfClient
                     return;
 
                 DodajPosetioca dijalog = new DodajPosetioca(_posetilacController, posetilac);
+                dijalog.Owner = this;
+                dijalog.ShowDialog();
+            }
+            else if (GlavniTabControl.SelectedItem == KnjigeTab)
+            {
+                if (KnjigePanel.IzabranaKnjiga == null)
+                {
+                    MessageBox.Show("Izaberite knjigu za izmjenu.");
+                    return;
+                }
+
+                var knjiga = _knjigaController.GetById(
+                    KnjigePanel.IzabranaKnjiga.Id);
+
+                if (knjiga == null)
+                    return;
+
+                DodajKnjigu dijalog = new DodajKnjigu(_knjigaController, knjiga);
                 dijalog.Owner = this;
                 dijalog.ShowDialog();
             }

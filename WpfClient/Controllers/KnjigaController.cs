@@ -2,7 +2,6 @@
 using Core.Models;
 using Core.Observer;
 using Core.Services;
-using System.Collections.Generic;
 
 namespace WpfClient.Controllers
 {
@@ -11,6 +10,9 @@ namespace WpfClient.Controllers
     {
         private readonly KnjigaDao _dao;
         private readonly KnjigaService _service;
+        // za padajucu listu izdavaca i listu autora u dijalogu
+        private readonly IzdavacService _izdavacService;
+        private readonly AutorService _autorService;
 
         public KnjigaController(KnjigaDao dao,
                                 IzdavacDao izdavacDao,
@@ -18,11 +20,28 @@ namespace WpfClient.Controllers
         {
             _dao = dao;
             _service = new KnjigaService(dao, izdavacDao, autorDao);
+            _izdavacService = new IzdavacService(izdavacDao);
+            _autorService = new AutorService(autorDao);
         }
 
         public List<Knjiga> GetAll()
         {
             return _service.GetAll();
+        }
+
+        public Knjiga? GetById(int id)
+        {
+            return _service.GetById(id);
+        }
+
+        public List<Izdavac> GetAllIzdavaci()
+        {
+            return _izdavacService.GetAll();
+        }
+
+        public List<Autor> GetAllAutori()
+        {
+            return _autorService.GetAll();
         }
 
         public void Subscribe(IObserver observer)
@@ -33,6 +52,17 @@ namespace WpfClient.Controllers
         public void Unsubscribe(IObserver observer)
         {
             _dao.Subject.Unsubscribe(observer);
+        }
+
+        // Add i Update vracaju poruku o gresci, ili null ako je sve u redu
+        public string? Add(Knjiga knjiga, int? izdavacId, List<int> autorIds)
+        {
+            return _service.Add(knjiga, izdavacId, autorIds);
+        }
+
+        public string? Update(Knjiga knjiga, int? izdavacId, List<int> autorIds)
+        {
+            return _service.Update(knjiga, izdavacId, autorIds);
         }
     }
 }
