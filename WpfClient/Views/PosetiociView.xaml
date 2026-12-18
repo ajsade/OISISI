@@ -5,10 +5,27 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-        <TextBlock Text="Posetioci"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   FontSize="24" />
-    </Grid>
+    <!-- Po uzoru na MVCExample, vezbe 7. -->
+    <DataGrid x:Name="PosetiociDataGrid"
+              ItemsSource="{Binding Posetioci}"
+              SelectedItem="{Binding IzabraniPosetilac, Mode=TwoWay}"
+              AutoGenerateColumns="False"
+              SelectionMode="Single"
+              IsReadOnly="True"
+              CanUserAddRows="False">
+
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="Broj članske karte"
+                                Binding="{Binding BrojClanskeKarte}" Width="*"/>
+            <DataGridTextColumn Header="Ime"
+                                Binding="{Binding Ime}" Width="*"/>
+            <DataGridTextColumn Header="Prezime"
+                                Binding="{Binding Prezime}" Width="*"/>
+            <DataGridTextColumn Header="Adresa"
+                                Binding="{Binding AdresaTekst}" Width="2*"/>
+            <DataGridTextColumn Header="Status"
+                                Binding="{Binding Status}" Width="*"/>
+        </DataGrid.Columns>
+
+    </DataGrid>
 </UserControl>

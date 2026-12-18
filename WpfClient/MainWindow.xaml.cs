@@ -19,10 +19,11 @@ namespace WpfClient
         private readonly IzdavacDao _izdavacDao = new IzdavacDao();
         private readonly PosetilacDao _posetilacDao = new PosetilacDao();
         private readonly KupovinaDao _kupovinaDao = new KupovinaDao();
+
         private readonly AutorController _autorController;
 
         private readonly KnjigaController _knjigaController;
-
+        private readonly PosetilacController _posetilacController;
         public MainWindow()
         {
             InitializeComponent();
@@ -41,6 +42,9 @@ namespace WpfClient
             _knjigaController = new KnjigaController(_knjigaDao, _izdavacDao, _autorDao);
             KnjigePanel.PostaviKontroler(_knjigaController);
 
+            _posetilacController = new PosetilacController(_posetilacDao);
+            PosetiociPanel.PostaviKontroler(_posetilacController);
+
             // prozor zauzima 3/4 sirine i visine ekrana (centriranje je u XAML-u)
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
@@ -51,6 +55,7 @@ namespace WpfClient
 
             OsvjeziDatumIVrijeme();
             OsvjeziNazivTaba();
+            Loaded += (s, e) => OsvjeziNazivTaba();
         }
 
         // ---------- status bar ----------
