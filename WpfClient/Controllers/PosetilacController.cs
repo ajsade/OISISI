@@ -1,0 +1,58 @@
+﻿using Core.DAO;
+using Core.Models;
+using Core.Observer;
+using Core.Services;
+
+namespace WpfClient.Controllers
+{
+    // Po uzoru na VehicleController.cs iz MVCExample, vezbe 7, a po izgledu uskladjeno sa AutorController.cs.
+    // Kontroler prima i vraca prave objekte (Posetilac), nikad DTO.
+    public class PosetilacController
+    {
+        private readonly PosetilacDao _dao;
+        private readonly PosetilacService _service;
+
+        public PosetilacController(PosetilacDao dao)
+        {
+            _dao = dao;
+            _service = new PosetilacService(dao);
+        }
+
+        public List<Posetilac> GetAll()
+        {
+            return _service.GetAll();
+        }
+
+        public Posetilac? GetById(int id)
+        {
+            return _service.GetById(id);
+        }
+
+        // prozor se prijavljuje da bude obavjesten kad se lista posetilaca promijeni
+        public void Subscribe(IObserver observer)
+        {
+            _service.Subscribe(observer);
+        }
+
+        public void Unsubscribe(IObserver observer)
+        {
+            _dao.Subject.Unsubscribe(observer);
+        }
+
+        // Add i Update vracaju poruku o gresci, ili null ako je sve u redu
+        public string? Add(Posetilac posetilac)
+        {
+            return _service.Add(posetilac);
+        }
+
+        public string? Update(Posetilac posetilac)
+        {
+            return _service.Update(posetilac);
+        }
+
+        public bool Delete(int id)
+        {
+            return _service.Delete(id);
+        }
+    }
+}

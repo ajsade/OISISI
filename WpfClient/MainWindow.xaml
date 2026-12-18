@@ -149,7 +149,7 @@
         <!-- Centralni panel sa tabovima (#glavni_prozor) -->
         <TabControl x:Name="GlavniTabControl" SelectionChanged="GlavniTabControl_SelectionChanged">
             <TabItem x:Name="PosetiociTab" Header="Posetioci">
-                <views:PosetiociView />
+                <views:PosetiociView x:Name="PosetiociPanel"/>
             </TabItem>
             <TabItem x:Name="AutoriTab" Header="Autori">
                 <views:AutoriView x:Name="AutoriPanel"/>
