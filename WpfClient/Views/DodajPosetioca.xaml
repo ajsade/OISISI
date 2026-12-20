@@ -41,84 +41,102 @@
 
         </StackPanel>
 
-        <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <Grid>
+        <TabControl x:Name="TabKontrola">
 
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="2*"/>
-                </Grid.ColumnDefinitions>
+            <TabItem x:Name="InformacijeTab" Header="Informacije">
 
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid>
 
-                <Label Grid.Row="0" Content="Broj članske karte:"/>
-                <TextBox Grid.Row="0" Grid.Column="1"
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="2*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Label Grid.Row="0" Content="Broj članske karte:"/>
+                        <TextBox Grid.Row="0" Grid.Column="1"
                          Text="{Binding Posetilac.BrojClanskeKarte, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="1" Content="Ime:"/>
-                <TextBox Grid.Row="1" Grid.Column="1"
+                        <Label Grid.Row="1" Content="Ime:"/>
+                        <TextBox Grid.Row="1" Grid.Column="1"
                          Text="{Binding Posetilac.Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="2" Content="Prezime:"/>
-                <TextBox Grid.Row="2" Grid.Column="1"
+                        <Label Grid.Row="2" Content="Prezime:"/>
+                        <TextBox Grid.Row="2" Grid.Column="1"
                          Text="{Binding Posetilac.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="3" Content="Datum rođenja:"/>
-                <DatePicker Grid.Row="3" Grid.Column="1"
+                        <Label Grid.Row="3" Content="Datum rođenja:"/>
+                        <DatePicker Grid.Row="3" Grid.Column="1"
                             Margin="0,3,0,22"
                             SelectedDate="{Binding Posetilac.DatumRodjenja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                             Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                             DateValidationError="Datum_DateValidationError"/>
 
-                <Label Grid.Row="4" Content="Ulica:"/>
-                <TextBox Grid.Row="4" Grid.Column="1"
+                        <Label Grid.Row="4" Content="Ulica:"/>
+                        <TextBox Grid.Row="4" Grid.Column="1"
                          Text="{Binding Posetilac.Ulica, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="5" Content="Broj:"/>
-                <TextBox Grid.Row="5" Grid.Column="1"
+                        <Label Grid.Row="5" Content="Broj:"/>
+                        <TextBox Grid.Row="5" Grid.Column="1"
                          Text="{Binding Posetilac.Broj, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="6" Content="Grad:"/>
-                <TextBox Grid.Row="6" Grid.Column="1"
+                        <Label Grid.Row="6" Content="Grad:"/>
+                        <TextBox Grid.Row="6" Grid.Column="1"
                          Text="{Binding Posetilac.Grad, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="7" Content="Država:"/>
-                <TextBox Grid.Row="7" Grid.Column="1"
+                        <Label Grid.Row="7" Content="Država:"/>
+                        <TextBox Grid.Row="7" Grid.Column="1"
                          Text="{Binding Posetilac.Drzava, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="8" Content="Telefon:"/>
-                <TextBox Grid.Row="8" Grid.Column="1"
+                        <Label Grid.Row="8" Content="Telefon:"/>
+                        <TextBox Grid.Row="8" Grid.Column="1"
                          Text="{Binding Posetilac.KontaktTelefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="9" Content="E-mail:"/>
-                <TextBox Grid.Row="9" Grid.Column="1"
+                        <Label Grid.Row="9" Content="E-mail:"/>
+                        <TextBox Grid.Row="9" Grid.Column="1"
                          Text="{Binding Posetilac.Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="10" Content="Godina članstva:"/>
-                <TextBox Grid.Row="10" Grid.Column="1"
+                        <Label Grid.Row="10" Content="Godina članstva:"/>
+                        <TextBox Grid.Row="10" Grid.Column="1"
                          Text="{Binding Posetilac.TrenutnaGodinaClanstva, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="11" Content="Status:"/>
-                <ComboBox Grid.Row="11" Grid.Column="1"
+                        <Label Grid.Row="11" Content="Status:"/>
+                        <ComboBox Grid.Row="11" Grid.Column="1"
                           Margin="0,3,0,22"
                           ItemsSource="{Binding StatusiPosetioca}"
                           SelectedItem="{Binding Posetilac.Status}"/>
 
-            </Grid>
-        </ScrollViewer>
+                    </Grid>
+                </ScrollViewer>
+
+            </TabItem>
+
+            <TabItem x:Name="KupljeneTab" Header="Kupljene">
+                <TextBlock Text="Lista kupljenih knjiga biće prikazana u završnoj fazi."
+                           Margin="15" TextWrapping="Wrap"/>
+            </TabItem>
+
+            <TabItem x:Name="ZeljeTab" Header="Želje">
+                <TextBlock Text="Lista knjiga sa liste želja biće prikazana u završnoj fazi."
+                           Margin="15" TextWrapping="Wrap"/>
+            </TabItem>
+
+        </TabControl>
 
     </DockPanel>
 </Window>
