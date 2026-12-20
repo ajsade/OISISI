@@ -27,6 +27,14 @@ namespace WpfClient.Views
             _controller = controller;
             _izmena = posetilac != null;
 
+            // tabovi Kupljene i Zelje postoje samo pri izmjeni (slika 6),
+            // a pri dodavanju se prikazuje samo forma (slika 5)
+            if (!_izmena)
+            {
+                KupljeneTab.Visibility = Visibility.Collapsed;
+                ZeljeTab.Visibility = Visibility.Collapsed;
+            }
+
             if (posetilac != null)
             {
                 Posetilac = new PosetilacDTO(posetilac);
