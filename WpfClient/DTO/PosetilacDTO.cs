@@ -4,7 +4,7 @@ using Core.Models;
 
 namespace WpfClient.DTO
 {
-    // Po uzoru na VehicleDTO.cs iz CRUDExample (vezbe 5) i ValidationExample (vezbe 8),
+    // Po uzoru na VehicleDTO.cs iz CRUDExample (vjezbe 5) i ValidationExample (vjezbe 8),
     // a po izgledu uskladjeno sa AutorDTO.cs.
     // DTO postoji samo u GUI sloju: prozor i tabela rade sa njim, a kontroler dobija pravi Posetilac.
     public class PosetilacDTO : INotifyPropertyChanged, IDataErrorInfo

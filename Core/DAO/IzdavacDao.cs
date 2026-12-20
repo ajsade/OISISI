@@ -26,7 +26,7 @@ namespace Core.DAO
             return _izdavaci.FirstOrDefault(i => i.Id == id);
         }
 
-        private void Save() //upise listu izdavaca u izdavaci.txt (serijalizacija)
+        public void Save() //upise listu izdavaca u izdavaci.txt (serijalizacija)
         {
             _storage.Save(_izdavaci);
         }

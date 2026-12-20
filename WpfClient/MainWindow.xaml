@@ -22,6 +22,11 @@
         <CommandBinding Command="{x:Static local:Komande.ODijalogu}" Executed="ODijalogu_Executed" />
     </Window.CommandBindings>
 
+    <!-- F1 je u Windowsu vec zauzet (Windows pomoc), pa ga izricito vezemo za About -->
+    <Window.InputBindings>
+        <KeyBinding Key="F1" Command="{x:Static local:Komande.ODijalogu}" />
+    </Window.InputBindings>
+
     <DockPanel>
 
         <!-- Menu bar (#menu_bar) -->

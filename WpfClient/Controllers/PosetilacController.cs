@@ -5,7 +5,7 @@ using Core.Services;
 
 namespace WpfClient.Controllers
 {
-    // Po uzoru na VehicleController.cs iz MVCExample, vezbe 7, a po izgledu uskladjeno sa AutorController.cs.
+    // Po uzoru na VehicleController.cs iz MVCExample, vjezbe 7, a po izgledu uskladjeno sa AutorController.cs.
     // Kontroler prima i vraca prave objekte (Posetilac), nikad DTO.
     public class PosetilacController
     {
