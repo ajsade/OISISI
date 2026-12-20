@@ -62,7 +62,7 @@ namespace Core.DAO
             return true;
         }
 
-        private void Save()
+        public void Save()
         {
             _storage.Save(_kupovine);
         }

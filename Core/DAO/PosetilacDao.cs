@@ -35,7 +35,9 @@ namespace Core.DAO //"adresa"klase
             //za svakog posjetioca p provjeri da li je p.Id jednak trazenom id
         }
 
-        private void Save()
+        // Save je javna, da je glavni prozor može pozvati iz menija File -> Save.
+        // Inače DAO sam snima fajl poslije svake promjene.
+        public void Save()
         {
             _storage.Save(_posetioci);
 

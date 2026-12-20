@@ -5,7 +5,6 @@ using System.Windows.Threading;
 using Core.DAO;
 using Core.Services;
 using WpfClient.Controllers;
-using WpfClient.DTO;
 using WpfClient.Views;
 using WpfClient.DTO;
 
@@ -117,7 +116,14 @@ namespace WpfClient
 
         private void Sacuvaj_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            // popunjava se u zavrsnoj fazi
+            _autorDao.Save();
+            _knjigaDao.Save();
+            _izdavacDao.Save();
+            _posetilacDao.Save();
+            _kupovinaDao.Save();
+
+            MessageBox.Show("Podaci su sačuvani.", "Save",
+                MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void OtvoriPosetioce_Executed(object sender, ExecutedRoutedEventArgs e)
@@ -135,9 +141,21 @@ namespace WpfClient
             GlavniTabControl.SelectedItem = AutoriTab;
         }
 
+        // File -> Open -> Izdavaci (Ctrl+4): otvara poseban prozor za izdavace.
         private void OtvoriIzdavace_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            // prozor za izdavace radi se u zavrsnoj fazi
+            // novi prozor, a unutar njega prikaz izdavaca (za sada prazan okvir)
+            Window prozor = new Window
+            {
+                Title = "Izdavači",
+                Content = new IzdavaciView(),
+                Owner = this,                                          // pripada glavnom prozoru
+                Width = 600,
+                Height = 400,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner // centriran u odnosu na glavni
+            };
+
+            prozor.Show();
         }
 
         private void Zatvori_Executed(object sender, ExecutedRoutedEventArgs e)
@@ -233,13 +251,24 @@ namespace WpfClient
 
         // ---------- Help ----------
 
+        // Help -> About (F1): verzija, kratak opis aplikacije i biografije autora.
         private void ODijalogu_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            MessageBox.Show(
-                "Sajam knjiga\nVerzija 1.0\n\nAplikacija za administraciju sajma knjiga.",
-                "About",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            // \n je novi red, a \n\n je prazan red izmedju pasusa
+            string tekst =
+                "Sajam knjiga\n" +
+                "Verzija 1.0\n\n" +
+                "Aplikacija za administraciju sajma knjiga: evidencija posetilaca, " +
+                "autora, knjiga i izdavaca.\n\n" +
+                "Autori:\n\n" +
+                "Vanja Samardžić\n" +
+                "Studentkinja treće godine Fakulteta tehničkih nauka u Novom Sadu, na smjeru Računarstvo i automatika.\n" +
+
+                "Ajsa Demirović\n" +
+                "Studentkinja Fakulteta tehničkih nauka u Novom Sadu, na smjeru Računarstvo i automatika. ";
+
+            MessageBox.Show(tekst, "About",
+                MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }
