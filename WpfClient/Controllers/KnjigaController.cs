@@ -21,7 +21,7 @@ namespace WpfClient.Controllers
             _dao = dao;
             _service = new KnjigaService(dao, izdavacDao, autorDao);
             _izdavacService = new IzdavacService(izdavacDao);
-            _autorService = new AutorService(autorDao);
+            _autorService = new AutorService(autorDao, izdavacDao);
         }
 
         public List<Knjiga> GetAll()

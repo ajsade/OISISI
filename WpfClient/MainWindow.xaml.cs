@@ -37,7 +37,7 @@ namespace WpfClient
                 _posetilacDao.GetAll(),
                 _kupovinaDao.GetAll());
 
-            _autorController = new AutorController(_autorDao);
+            _autorController = new AutorController(_autorDao, _izdavacDao);
             AutoriPanel.PostaviKontroler(_autorController);
 
             _knjigaController = new KnjigaController(_knjigaDao, _izdavacDao, _autorDao);
@@ -245,6 +245,37 @@ namespace WpfClient
                 if (odgovor == MessageBoxResult.Yes)
                 {
                     _posetilacController.Delete(izabrani.Id);
+                }
+            }
+
+            // Po uzoru na MVCExample, vezbe 7.
+            else if (GlavniTabControl.SelectedItem == AutoriTab)
+            {
+                if (AutoriPanel.IzabraniAutor == null)
+                {
+                    MessageBox.Show("Izaberite autora za brisanje.");
+                    return;
+                }
+
+                AutorDTO izabrani = AutoriPanel.IzabraniAutor;
+
+                MessageBoxResult odgovor = MessageBox.Show(
+                    "Da li ste sigurni da želite da obrišete autora "
+                    + izabrani.Ime + " " + izabrani.Prezime + "?",
+                    "Brisanje autora",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+
+                if (odgovor == MessageBoxResult.Yes)
+                {
+                    if (!_autorController.Delete(izabrani.Id))
+                    {
+                        MessageBox.Show(
+                            "Autor nije pronađen ili je povezan sa knjigama ili izdavačem.",
+                            "Greška",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Warning);
+                    }
                 }
             }
         }
