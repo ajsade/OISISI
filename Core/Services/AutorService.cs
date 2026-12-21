@@ -6,10 +6,12 @@ namespace Core.Services
     public class AutorService
     {
         private readonly IAutorDao _dao;
+        private readonly IIzdavacDao _izdavacDao;
 
-        public AutorService(IAutorDao dao)
+        public AutorService(IAutorDao dao, IIzdavacDao izdavacDao)
         {
             _dao = dao;
+            _izdavacDao = izdavacDao;
         }
 
         public List<Autor> GetAll()
@@ -60,6 +62,18 @@ namespace Core.Services
 
         public bool Delete(int id)
         {
+            Autor? autor = _dao.GetById(id);
+
+            if (autor == null)
+                return false;
+
+            // Provera referencijalnih zavisnosti autora.
+            if (autor.Knjige.Count > 0)
+                return false;
+
+            if (_izdavacDao.GetAll().Any(i => i.Sef?.Id == id))
+                return false;
+
             return _dao.Delete(id);
         }
 

@@ -14,11 +14,10 @@ namespace WpfClient.Controllers
     {
         private readonly AutorDao _dao;
         private readonly AutorService _service;
-
-        public AutorController(AutorDao dao)
+        public AutorController(AutorDao dao, IzdavacDao izdavacDao)
         {
             _dao = dao;
-            _service = new AutorService(dao);
+            _service = new AutorService(dao, izdavacDao);
         }
 
         public List<Autor> GetAll()
@@ -49,6 +48,11 @@ namespace WpfClient.Controllers
         public string? Update(Autor autor)
         {
             return _service.Update(autor);
+        }
+
+        public bool Delete(int id)
+        {
+            return _service.Delete(id);
         }
     }
 }
