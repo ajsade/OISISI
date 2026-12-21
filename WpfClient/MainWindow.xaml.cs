@@ -40,7 +40,7 @@ namespace WpfClient
             _autorController = new AutorController(_autorDao, _izdavacDao);
             AutoriPanel.PostaviKontroler(_autorController);
 
-            _knjigaController = new KnjigaController(_knjigaDao, _izdavacDao, _autorDao);
+            _knjigaController = new KnjigaController(_knjigaDao, _izdavacDao, _autorDao, _kupovinaDao);
             KnjigePanel.PostaviKontroler(_knjigaController);
 
             _posetilacController = new PosetilacController(_posetilacDao);
@@ -272,6 +272,36 @@ namespace WpfClient
                     {
                         MessageBox.Show(
                             "Autor nije pronađen ili je povezan sa knjigama ili izdavačem.",
+                            "Greška",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Warning);
+                    }
+                }
+            }
+            // Po uzoru na MVCExample, vezbe 7.
+            else if (GlavniTabControl.SelectedItem == KnjigeTab)
+            {
+                if (KnjigePanel.IzabranaKnjiga == null)
+                {
+                    MessageBox.Show("Izaberite knjigu za brisanje.");
+                    return;
+                }
+
+                KnjigaDTO izabrana = KnjigePanel.IzabranaKnjiga;
+
+                MessageBoxResult odgovor = MessageBox.Show(
+                    "Da li ste sigurni da želite da obrišete knjigu "
+                    + izabrana.Naziv + "?",
+                    "Brisanje knjige",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+
+                if (odgovor == MessageBoxResult.Yes)
+                {
+                    if (!_knjigaController.Delete(izabrana.Id))
+                    {
+                        MessageBox.Show(
+                            "Knjiga nije pronađena ili je povezana sa kupovinama ili listama želja.",
                             "Greška",
                             MessageBoxButton.OK,
                             MessageBoxImage.Warning);

@@ -11,11 +11,15 @@ namespace Core.Services
         private readonly IIzdavacDao _izdavacDao;
         private readonly IAutorDao _autorDao;
 
-        public KnjigaService(IKnjigaDao dao, IIzdavacDao izdavacDao, IAutorDao autorDao)
+        private readonly IKupovinaDao _kupovinaDao;
+
+        public KnjigaService(IKnjigaDao dao, IIzdavacDao izdavacDao,
+                     IAutorDao autorDao, IKupovinaDao kupovinaDao)
         {
             _dao = dao;
             _izdavacDao = izdavacDao;
             _autorDao = autorDao;
+            _kupovinaDao = kupovinaDao;
         }
 
         public List<Knjiga> GetAll()
@@ -80,10 +84,21 @@ namespace Core.Services
         public bool Delete(int id)
         {
             Knjiga? knjiga = _dao.GetById(id);
+
             if (knjiga == null)
                 return false;
 
+            // Provera referencijalnih zavisnosti knjige.
+            if (_kupovinaDao.GetAll().Any(k =>
+                (k.Knjiga?.Id ?? k.UcitanaKnjigaId) == id))
+                return false;
+
+            if (knjiga.ListaZelja.Count > 0)
+                return false;
+
+            // Uklanjanje veza sa autorima i izdavacem.
             Razvezi(knjiga);
+
             return _dao.Delete(id);
         }
 

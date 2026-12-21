@@ -23,8 +23,7 @@ Povezivac.PoveziSve(
 var posetilacService = new PosetilacService(posetilacDao);
 var izdavacService = new IzdavacService(izdavacDao);
 var autorService = new AutorService(autorDao, izdavacDao);
-var knjigaService = new KnjigaService(knjigaDao, izdavacDao, autorDao);
-
+var knjigaService = new KnjigaService(knjigaDao, izdavacDao, autorDao, kupovinaDao);
 // 4) kontroleri dobijaju servis
 var posetilacController = new PosetilacController(posetilacService);
 var izdavacController = new IzdavacController(izdavacService);

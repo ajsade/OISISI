@@ -15,11 +15,12 @@ namespace WpfClient.Controllers
         private readonly AutorService _autorService;
 
         public KnjigaController(KnjigaDao dao,
-                                IzdavacDao izdavacDao,
-                                AutorDao autorDao)
+                        IzdavacDao izdavacDao,
+                        AutorDao autorDao,
+                        KupovinaDao kupovinaDao)
         {
             _dao = dao;
-            _service = new KnjigaService(dao, izdavacDao, autorDao);
+            _service = new KnjigaService(dao, izdavacDao, autorDao, kupovinaDao);
             _izdavacService = new IzdavacService(izdavacDao);
             _autorService = new AutorService(autorDao, izdavacDao);
         }
@@ -63,6 +64,11 @@ namespace WpfClient.Controllers
         public string? Update(Knjiga knjiga, int? izdavacId, List<int> autorIds)
         {
             return _service.Update(knjiga, izdavacId, autorIds);
+        }
+
+        public bool Delete(int id)
+        {
+            return _service.Delete(id);
         }
     }
 }
