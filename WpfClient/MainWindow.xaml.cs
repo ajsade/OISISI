@@ -43,7 +43,7 @@ namespace WpfClient
             _knjigaController = new KnjigaController(_knjigaDao, _izdavacDao, _autorDao, _kupovinaDao);
             KnjigePanel.PostaviKontroler(_knjigaController);
 
-            _posetilacController = new PosetilacController(_posetilacDao);
+            _posetilacController = new PosetilacController(_posetilacDao, _knjigaDao);
             PosetiociPanel.PostaviKontroler(_posetilacController);
 
             // prozor zauzima 3/4 sirine i visine ekrana (centriranje je u XAML-u)
@@ -244,7 +244,15 @@ namespace WpfClient
 
                 if (odgovor == MessageBoxResult.Yes)
                 {
-                    _posetilacController.Delete(izabrani.Id);
+                    // Delete vraca false ako posetilac ima kupovine (referencijalni integritet)
+                    if (!_posetilacController.Delete(izabrani.Id))
+                    {
+                        MessageBox.Show(
+                            "Posetilac se ne može obrisati jer ima kupovine.",
+                            "Greška",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Warning);
+                    }
                 }
             }
 
@@ -323,10 +331,9 @@ namespace WpfClient
                 "autora, knjiga i izdavaca.\n\n" +
                 "Autori:\n\n" +
                 "Vanja Samardžić\n" +
-                "Studentkinja treće godine Fakulteta tehničkih nauka u Novom Sadu, na smjeru Računarstvo i automatika.\n" +
-
+                "Studentkinja treće godine Fakulteta tehničkih nauka u Novom Sadu, na smjeru Računarstvo i automatika.\n\n" +
                 "Ajsa Demirović\n" +
-                "Studentkinja Fakulteta tehničkih nauka u Novom Sadu, na smjeru Računarstvo i automatika. ";
+                "Studentkinja Fakulteta tehničkih nauka u Novom Sadu, na smjeru Računarstvo i automatika.";
 
             MessageBox.Show(tekst, "About",
                 MessageBoxButton.OK, MessageBoxImage.Information);

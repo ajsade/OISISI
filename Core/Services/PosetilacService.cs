@@ -7,11 +7,12 @@ namespace Core.Services
     public class PosetilacService 
     {
         private readonly IPosetilacDao _dao;
-        //servis drzi jedno polje a to je DAO preko kog cita i upisuje
-        //koristi IPosetilacDao, jer servisa ne zanima kako, nego koje sve metode ima
-        public PosetilacService(IPosetilacDao dao)
+        private readonly IKnjigaDao _knjigaDao; // treba nam da skinemo posetioca sa lista zelja knjiga
+
+        public PosetilacService(IPosetilacDao dao, IKnjigaDao knjigaDao)
         {
             _dao = dao;
+            _knjigaDao = knjigaDao;
         }
 
         public List<Posetilac> GetAll()
@@ -75,8 +76,21 @@ namespace Core.Services
 
         public bool Delete(int id)
         {
+            Posetilac? posetilac = _dao.GetById(id);
+            if (posetilac == null)
+                return false;
+
+            // Referencijalni integritet: posetilac sa kupovinama se ne brise
+            if (posetilac.Kupovine.Count > 0)
+                return false;
+
+            // Skini posetioca sa lista zelja svih knjiga, da ne ostane "visece" veze
+            foreach (Knjiga knjiga in _knjigaDao.GetAll())
+                knjiga.ListaZelja.Remove(posetilac);
+
             return _dao.Delete(id);
         }
+
 
         private string? Validiraj(Posetilac posetilac)
         {

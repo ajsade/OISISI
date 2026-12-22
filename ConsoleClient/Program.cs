@@ -20,7 +20,7 @@ Povezivac.PoveziSve(
     kupovinaDao.GetAll());
 
 // 3) servisi dobijaju DAO kroz konstruktor
-var posetilacService = new PosetilacService(posetilacDao);
+var posetilacService = new PosetilacService(posetilacDao, knjigaDao);
 var izdavacService = new IzdavacService(izdavacDao);
 var autorService = new AutorService(autorDao, izdavacDao);
 var knjigaService = new KnjigaService(knjigaDao, izdavacDao, autorDao, kupovinaDao);
