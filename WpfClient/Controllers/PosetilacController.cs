@@ -12,10 +12,10 @@ namespace WpfClient.Controllers
         private readonly PosetilacDao _dao;
         private readonly PosetilacService _service;
 
-        public PosetilacController(PosetilacDao dao)
+        public PosetilacController(PosetilacDao dao, KnjigaDao knjigaDao)
         {
             _dao = dao;
-            _service = new PosetilacService(dao);
+            _service = new PosetilacService(dao, knjigaDao);
         }
 
         public List<Posetilac> GetAll()
