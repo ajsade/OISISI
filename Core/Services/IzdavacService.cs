@@ -78,6 +78,42 @@ namespace Core.Services
             return null;
         }
 
+        // Autori koji su izdavali knjige kod izdavaca (spec 8.26): izracunava se iz njegovih knjiga
+        public List<Autor> AutoriIzdavaca(int izdavacId)
+        {
+            Izdavac? izdavac = _dao.GetById(izdavacId);
+            if (izdavac == null)
+                return new List<Autor>();
+
+            return izdavac.Autori;
+        }
+
+        // Postavljanje novog sefa izdavaca (spec 8.26).
+        // Sef moze postati samo autor koji ima najmanje 5 godina iskustva.
+        public const int MinGodinaIskustvaSefa = 5;
+
+        public string? PostaviSefa(int izdavacId, int autorId)
+        {
+            Izdavac? izdavac = _dao.GetById(izdavacId);
+            if (izdavac == null)
+                return "Izdavač nije pronađen.";
+
+            // birati se moze samo medju autorima koji su izdavali knjige kod ovog izdavaca
+            Autor? autor = izdavac.Autori.FirstOrDefault(a => a.Id == autorId);
+            if (autor == null)
+                return "Autor nije izdavao knjige kod ovog izdavača.";
+
+            if (autor.GodineIskustva < MinGodinaIskustvaSefa)
+                return "Autor mora imati najmanje " + MinGodinaIskustvaSefa +
+                       " godina iskustva da bi postao šef izdavača.";
+
+            if (izdavac.Sef == autor)
+                return "Taj autor je već šef ovog izdavača.";
+
+            izdavac.Sef = autor;
+            _dao.Update(izdavac);   // snimi u fajl i javi pregledima da se osvjeze
+            return null;
+        }
         public bool Delete(int id)
         {
             return _dao.Delete(id);

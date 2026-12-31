@@ -1,6 +1,7 @@
 ﻿using Core.Interfaces;
 using Core.Models;
 using Core.Storage;
+using Core.Observer;
 
 namespace Core.DAO
 {
@@ -10,6 +11,8 @@ namespace Core.DAO
 
         private readonly Storage<Izdavac> _storage;
 
+        // Po uzoru na CRUDExample, vezbe 6: pregledi se prijave na Subject i dobiju obavijest kad se izdavac promijeni
+        public Subject Subject { get; } = new Subject();
         public IzdavacDao()
         {
             _storage = new Storage<Izdavac>("izdavaci.txt");
@@ -47,6 +50,7 @@ namespace Core.DAO
                 //da ostali objekti (knjige...) koji upucuju na njega i dalje upucuju na pravi
                 postojeci.PrepisiOsnovnePodatke(izdavac);
                 Save();
+                Subject.NotifyObservers();
             }
         }
 
