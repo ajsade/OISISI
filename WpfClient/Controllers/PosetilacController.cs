@@ -56,6 +56,18 @@ namespace WpfClient.Controllers
             return _service.PonistiKupovinu(posetilacId, kupovinaId);
         }
 
+
+        // Knjige koje se smiju dodati na listu zelja posetioca (nisu kupljene, nisu vec na listi)
+        public List<Knjiga> DostupneZaListuZelja(int posetilacId)
+        {
+            return _service.DostupneZaListuZelja(posetilacId);
+        }
+
+        // Vraca tekst greske ili null ako je knjiga dodata na listu zelja
+        public string? DodajNaListuZelja(int posetilacId, int knjigaId)
+        {
+            return _service.DodajNaListuZelja(posetilacId, knjigaId);
+        }
         public bool Delete(int id)
         {
             return _service.Delete(id);
