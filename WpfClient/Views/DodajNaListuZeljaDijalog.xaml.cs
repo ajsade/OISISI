@@ -12,10 +12,13 @@ namespace WpfClient.Views
 
         public ZeljaDTO? IzabranaKnjiga { get; private set; }
 
-        public DodajNaListuZeljaDijalog(List<ZeljaDTO> knjige)
+        // tekstDugmeta: "_Dodaj" za listu zelja, a "_Potvrdi" kad se isti dijalog koristi
+        // za dodavanje knjige autoru (spec 8.22)
+        public DodajNaListuZeljaDijalog(List<ZeljaDTO> knjige, string tekstDugmeta = "_Dodaj")
         {
             InitializeComponent();
 
+            DodajButton.Content = tekstDugmeta;
             Knjige = knjige;
             DataContext = this;
         }

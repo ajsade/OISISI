@@ -14,10 +14,10 @@ namespace WpfClient.Controllers
     {
         private readonly AutorDao _dao;
         private readonly AutorService _service;
-        public AutorController(AutorDao dao, IzdavacDao izdavacDao)
+        public AutorController(AutorDao dao, IzdavacDao izdavacDao, KnjigaDao knjigaDao)
         {
             _dao = dao;
-            _service = new AutorService(dao, izdavacDao);
+            _service = new AutorService(dao, izdavacDao, knjigaDao);
         }
 
         public List<Autor> GetAll()
@@ -50,6 +50,23 @@ namespace WpfClient.Controllers
             return _service.Update(autor);
         }
 
+        // Knjige koje autoru jos nisu dodate (spec 8.22)
+        public List<Knjiga> DostupneKnjige(int autorId)
+        {
+            return _service.DostupneZaAutora(autorId);
+        }
+
+        // Dodavanje knjige autoru (spec 8.22)
+        public string? DodajKnjigu(int autorId, int knjigaId)
+        {
+            return _service.DodajKnjigu(autorId, knjigaId);
+        }
+
+        // Uklanjanje knjige sa autora (spec 8.23)
+        public string? UkloniKnjigu(int autorId, int knjigaId)
+        {
+            return _service.UkloniKnjigu(autorId, knjigaId);
+        }
         public bool Delete(int id)
         {
             return _service.Delete(id);

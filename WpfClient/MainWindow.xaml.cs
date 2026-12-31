@@ -37,7 +37,7 @@ namespace WpfClient
                 _posetilacDao.GetAll(),
                 _kupovinaDao.GetAll());
 
-            _autorController = new AutorController(_autorDao, _izdavacDao);
+            _autorController = new AutorController(_autorDao, _izdavacDao, _knjigaDao);
             AutoriPanel.PostaviKontroler(_autorController);
 
             _knjigaController = new KnjigaController(_knjigaDao, _izdavacDao, _autorDao, _kupovinaDao);
