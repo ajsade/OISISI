@@ -165,8 +165,38 @@
             </TabItem>
 
             <TabItem x:Name="ZeljeTab" Header="Želje">
-                <TextBlock Text="Lista knjiga sa liste želja biće prikazana u završnoj fazi."
-                           Margin="15" TextWrapping="Wrap"/>
+                <DockPanel Margin="10">
+
+                    <!-- tri dugmeta iznad tabele (slika 10); Obrisi i Kupovina se prave u sljedecem koraku -->
+                    <StackPanel DockPanel.Dock="Top"
+                                Orientation="Horizontal"
+                                Margin="0,0,0,10">
+                        <Button Content="Dodaj" Padding="10,3" Margin="0,0,10,0"
+                                Click="DodajZelju_Click"/>
+                        <Button Content="Obriši" Padding="10,3" Margin="0,0,10,0"
+                                IsEnabled="False"/>
+                        <Button Content="Kupovina" Padding="10,3"
+                                IsEnabled="False"/>
+                    </StackPanel>
+
+                    <!-- tabela vezana (Binding) na listu Zelje iz DodajPosetioca.xaml.cs -->
+                    <DataGrid x:Name="ZeljeGrid"
+                              ItemsSource="{Binding Zelje}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              CanUserAddRows="False"
+                              HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="*"/>
+                            <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Autor" Binding="{Binding Autor}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Izdavač" Binding="{Binding Izdavac}" Width="*"/>
+                            <DataGridTextColumn Header="Cena" Binding="{Binding Cena}" Width="0.7*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                </DockPanel>
             </TabItem>
 
         </TabControl>

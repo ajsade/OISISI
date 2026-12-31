@@ -20,6 +20,9 @@ namespace WpfClient.Views
         // kupovine posetioca za tab "Kupljene" (tabela je vezana na ovu listu preko Binding-a)
         public ObservableCollection<KupovinaDTO> Kupljene { get; } = new ObservableCollection<KupovinaDTO>();
 
+        // knjige na listi zelja posetioca za tab "Zelje" (tabela je vezana na ovu listu preko Binding-a)
+        public ObservableCollection<ZeljaDTO> Zelje { get; } = new ObservableCollection<ZeljaDTO>();
+
         // pravi posetilac iz Core-a (null pri dodavanju), iz njega citamo kupovine
         private readonly Core.Models.Posetilac? _posetilacModel;
 
@@ -49,6 +52,7 @@ namespace WpfClient.Views
                 Title = "Izmjena posetioca";
                 _posetilacModel = posetilac;
                 OsvjeziKupljene();
+                OsvjeziZelje();
             }
 
             DataContext = this;
@@ -81,6 +85,54 @@ namespace WpfClient.Views
                 "Potrošeno: " + ukupno.ToString("0.##", CultureInfo.InvariantCulture) + " RSD";
         }
 
+        // Puni tabelu "Zelje" knjigama sa liste zelja posetioca
+        private void OsvjeziZelje()
+        {
+            Zelje.Clear();
+
+            if (_posetilacModel == null)
+                return;
+
+            foreach (Knjiga knjiga in _posetilacModel.ListaZelja)
+                Zelje.Add(new ZeljaDTO(knjiga));
+        }
+
+        // Dugme "Dodaj" u tabu Zelje (spec 8.16)
+        private void DodajZelju_Click(object sender, RoutedEventArgs e)
+        {
+            if (_posetilacModel == null)
+                return;
+
+            // samo knjige koje posetilac nije kupio i nema vec na listi zelja
+            List<ZeljaDTO> dostupne = _controller.DostupneZaListuZelja(_posetilacModel.Id)
+                .Select(k => new ZeljaDTO(k))
+                .ToList();
+
+            if (dostupne.Count == 0)
+            {
+                MessageBox.Show("Nema knjiga koje se mogu dodati na listu želja.",
+                    "Dodavanje knjige", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            DodajNaListuZeljaDijalog dijalog = new DodajNaListuZeljaDijalog(dostupne);
+            dijalog.Owner = this;
+
+            if (dijalog.ShowDialog() != true || dijalog.IzabranaKnjiga == null)
+                return;
+
+            string? greska = _controller.DodajNaListuZelja(_posetilacModel.Id, dijalog.IzabranaKnjiga.Id);
+
+            if (greska != null)
+            {
+                MessageBox.Show(greska, "Greska",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            OsvjeziZelje();
+        }
+
         // Dugme "Ponisti kupovinu" (spec 8.14)
         private void PonistiKupovinu_Click(object sender, RoutedEventArgs e)
         {
@@ -110,8 +162,10 @@ namespace WpfClient.Views
                 return;
             }
 
-            // kupovina je nestala iz modela, pa tabelu i zbir punimo iznova
+            // kupovina je nestala iz modela, pa tabelu i zbir punimo iznova;
+            // ponistena knjiga je presla na listu zelja, pa osvjezavamo i tabelu "Zelje"
             OsvjeziKupljene();
+            OsvjeziZelje();
         }
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)

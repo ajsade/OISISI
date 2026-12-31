@@ -76,6 +76,46 @@ namespace Core.Services
             return null;
         }
 
+        // Knjige koje posetilac moze dodati na listu zelja (spec 8.16):
+        // ne smiju biti ni na njegovoj listi zelja, ni medju njegovim kupljenim knjigama.
+        public List<Knjiga> DostupneZaListuZelja(int posetilacId)
+        {
+            Posetilac? posetilac = _dao.GetById(posetilacId);
+            if (posetilac == null)
+                return new List<Knjiga>();
+
+            return _knjigaDao.GetAll()
+                .Where(k => !posetilac.ListaZelja.Contains(k)
+                         && !posetilac.Kupovine.Any(kup => kup.Knjiga == k))
+                .ToList();
+        }
+
+        // Dodaje knjigu na listu zelja posetioca. Vraca tekst greske ili null ako je uspjelo.
+        public string? DodajNaListuZelja(int posetilacId, int knjigaId)
+        {
+            Posetilac? posetilac = _dao.GetById(posetilacId);
+            if (posetilac == null)
+                return "Posetilac ne postoji.";
+
+            Knjiga? knjiga = _knjigaDao.GetById(knjigaId);
+            if (knjiga == null)
+                return "Knjiga ne postoji.";
+
+            if (posetilac.ListaZelja.Contains(knjiga))
+                return "Knjiga je već na listi želja.";
+
+            if (posetilac.Kupovine.Any(k => k.Knjiga == knjiga))
+                return "Posetilac je već kupio ovu knjigu.";
+
+            // veza u oba smjera: posetilac -> knjiga i knjiga -> posetilac
+            posetilac.ListaZelja.Add(knjiga);
+            knjiga.ListaZelja.Add(posetilac);
+
+            // snimi posetioca (lista zelja je u posetioci.txt) i javi tabeli da se osvjezi
+            _dao.Update(posetilac);
+            return null;
+        }
+
         // Ponistavanje kupovine (spec 8.14): kupovina se brise, a knjiga se vraca na listu zelja posetioca.
         // Vraca tekst greske ili null ako je sve uspjelo.
         public string? PonistiKupovinu(int posetilacId, int kupovinaId)
