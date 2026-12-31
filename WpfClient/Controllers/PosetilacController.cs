@@ -68,6 +68,12 @@ namespace WpfClient.Controllers
         {
             return _service.DodajNaListuZelja(posetilacId, knjigaId);
         }
+
+        // Pretraga posetilaca po upitu (prazan upit vraca sve)
+        public List<Posetilac> Pretrazi(string? upit)
+        {
+            return _service.Pretrazi(upit);
+        }
         public bool Delete(int id)
         {
             return _service.Delete(id);

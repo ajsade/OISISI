@@ -7,6 +7,10 @@ namespace WpfClient
     // Meni i tastatura koriste istu komandu, pa precica radi i kad meni nije otvoren.
     public static class Komande
     {
+        // Pretraga (dugme u toolbaru): Ctrl+F; isto radi i Enter u polju za pretragu
+        public static readonly RoutedUICommand Pretrazi = new RoutedUICommand(
+            "Search", "Pretrazi", typeof(Komande),
+            new InputGestureCollection { new KeyGesture(Key.F, ModifierKeys.Control) });
         public static readonly RoutedUICommand Novi = new RoutedUICommand(
             "New", "Novi", typeof(Komande),
             new InputGestureCollection { new KeyGesture(Key.N, ModifierKeys.Control) });
