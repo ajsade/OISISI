@@ -178,6 +178,8 @@ namespace WpfClient.DTO
                 }
             }
         }
+        // prosjecna ocjena za kolonu u tabeli (samo za prikaz i sortiranje, ne unosi se u dijalogu)
+        public double ProsecnaOcena { get; set; }
 
         // jedna kolona "Adresa" u tabeli
         public string AdresaTekst
@@ -193,6 +195,7 @@ namespace WpfClient.DTO
         public PosetilacDTO(Posetilac posetilac)
         {
             Id = posetilac.Id;
+            ProsecnaOcena = posetilac.ProsecnaOcena;
             brojClanskeKarte = posetilac.BrojClanskeKarte;
             ime = posetilac.Ime;
             prezime = posetilac.Prezime;
