@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -19,6 +20,12 @@ namespace WpfClient.Views
     {
         public AutorDTO Autor { get; set; } = new AutorDTO();
 
+        // knjige autora za tab "Knjige" (tabela je vezana na ovu listu preko Binding-a)
+        public ObservableCollection<KnjigaAutoraDTO> Knjige { get; } = new ObservableCollection<KnjigaAutoraDTO>();
+
+        // pravi autor iz Core-a (null pri dodavanju), iz njega citamo knjige
+        private readonly Core.Models.Autor? _autorModel;
+
         private readonly AutorController _controller;
 
         private readonly bool _izmena;
@@ -31,13 +38,101 @@ namespace WpfClient.Views
             _controller = controller;
             _izmena = autor != null;
 
+            // tab Knjige postoji samo pri izmjeni (slika 16); pri dodavanju se prikazuje samo forma
+            if (!_izmena)
+                KnjigeTab.Visibility = Visibility.Collapsed;
+
             if (autor != null)
             {
                 Autor = new AutorDTO(autor);
                 Title = "Izmena autora";
+                _autorModel = autor;
+                OsvjeziKnjige();
             }
 
             DataContext = this;
+        }
+
+        // Puni tabelu "Knjige" knjigama koje je autor napisao (spec 8.21)
+        private void OsvjeziKnjige()
+        {
+            Knjige.Clear();
+
+            if (_autorModel == null)
+                return;
+
+            foreach (Core.Models.Knjiga knjiga in _autorModel.Knjige)
+                Knjige.Add(new KnjigaAutoraDTO(knjiga));
+        }
+
+        // Dugme "Dodaj knjigu" (spec 8.22)
+        private void DodajKnjigu_Click(object sender, RoutedEventArgs e)
+        {
+            if (_autorModel == null)
+                return;
+
+            // samo knjige koje autor jos nema
+            List<ZeljaDTO> dostupne = _controller.DostupneKnjige(_autorModel.Id)
+                .Select(k => new ZeljaDTO(k))
+                .ToList();
+
+            if (dostupne.Count == 0)
+            {
+                MessageBox.Show("Nema knjiga koje se mogu dodati autoru.",
+                    "Dodavanje knjige", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            // isti dijalog kao za listu zelja, samo sa dugmetom "Potvrdi"
+            DodajNaListuZeljaDijalog dijalog = new DodajNaListuZeljaDijalog(dostupne, "_Potvrdi");
+            dijalog.Owner = this;
+
+            if (dijalog.ShowDialog() != true || dijalog.IzabranaKnjiga == null)
+                return;
+
+            string? greska = _controller.DodajKnjigu(_autorModel.Id, dijalog.IzabranaKnjiga.Id);
+
+            if (greska != null)
+            {
+                MessageBox.Show(greska, "Greska",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            OsvjeziKnjige();
+        }
+
+        // Dugme "Ukloni knjigu" (spec 8.23)
+        private void UkloniKnjigu_Click(object sender, RoutedEventArgs e)
+        {
+            if (_autorModel == null)
+                return;
+
+            if (KnjigeGrid.SelectedItem is not KnjigaAutoraDTO izabrana)
+            {
+                MessageBox.Show("Izaberite knjigu koju želite da uklonite.",
+                    "Ukloni knjigu", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            // dijalog za potvrdu (slika 18), centriran u odnosu na ovaj prozor
+            PonistiKupovinuDijalog dijalog = new PonistiKupovinuDijalog(
+                "Uklanjanje knjige", "Da li ste sigurni da želite da uklonite knjigu?");
+            dijalog.Owner = this;
+
+            if (dijalog.ShowDialog() != true)
+                return;
+
+            string? greska = _controller.UkloniKnjigu(_autorModel.Id, izabrana.Id);
+
+            if (greska != null)
+            {
+                MessageBox.Show(greska, "Greska",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            OsvjeziKnjige();
         }
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)

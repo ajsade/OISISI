@@ -6,9 +6,16 @@ namespace WpfClient.Views
     // Odustani (IsCancel) zatvara prozor bez rezultata, a Potvrdi vraca DialogResult = true.
     public partial class PonistiKupovinuDijalog : Window
     {
-        public PonistiKupovinuDijalog()
+        // naslov i poruka imaju podrazumijevani tekst za kupovinu; isti dijalog se koristi
+        // i za potvrdu uklanjanja knjige sa autora (spec 8.23), pa se tekst moze zadati
+        public PonistiKupovinuDijalog(
+            string naslov = "Poništi kupovinu",
+            string poruka = "Da li ste sigurni da želite da poništite kupovinu?")
         {
             InitializeComponent();
+
+            Title = naslov;
+            PorukaTextBlock.Text = poruka;
         }
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)

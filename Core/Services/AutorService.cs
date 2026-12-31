@@ -7,13 +7,14 @@ namespace Core.Services
     {
         private readonly IAutorDao _dao;
         private readonly IIzdavacDao _izdavacDao;
+        private readonly IKnjigaDao _knjigaDao;
 
-        public AutorService(IAutorDao dao, IIzdavacDao izdavacDao)
+        public AutorService(IAutorDao dao, IIzdavacDao izdavacDao, IKnjigaDao knjigaDao)
         {
             _dao = dao;
             _izdavacDao = izdavacDao;
+            _knjigaDao = knjigaDao;
         }
-
         public List<Autor> GetAll()
         {
             return _dao.GetAll();
@@ -60,6 +61,56 @@ namespace Core.Services
             return null;
         }
 
+        // Knjige koje se mogu dodati autoru (spec 8.22): sve koje jos nisu medju njegovim knjigama
+        public List<Knjiga> DostupneZaAutora(int autorId)
+        {
+            Autor? autor = _dao.GetById(autorId);
+            if (autor == null)
+                return new List<Knjiga>();
+
+            return _knjigaDao.GetAll()
+                .Where(k => !autor.Knjige.Contains(k))
+                .ToList();
+        }
+
+        // Dodavanje knjige autoru (spec 8.22).
+        // Veza se cuva u knjizi (knjiga pamti svoje autore), pa se snima knjiga;
+        // a u memoriji se azuriraju obje strane veze.
+        public string? DodajKnjigu(int autorId, int knjigaId)
+        {
+            Autor? autor = _dao.GetById(autorId);
+            if (autor == null)
+                return "Autor nije pronadjen.";
+
+            Knjiga? knjiga = _knjigaDao.GetById(knjigaId);
+            if (knjiga == null)
+                return "Knjiga nije pronadjena.";
+
+            if (autor.Knjige.Contains(knjiga))
+                return "Autor vec ima tu knjigu.";
+
+            autor.Knjige.Add(knjiga);
+            knjiga.Autori.Add(autor);
+            _knjigaDao.Update(knjiga);   // snimi knjigu i javi pregledima da se osvjeze
+            return null;
+        }
+
+        // Uklanjanje knjige iz liste knjiga autora (spec 8.23)
+        public string? UkloniKnjigu(int autorId, int knjigaId)
+        {
+            Autor? autor = _dao.GetById(autorId);
+            if (autor == null)
+                return "Autor nije pronadjen.";
+
+            Knjiga? knjiga = _knjigaDao.GetById(knjigaId);
+            if (knjiga == null || !autor.Knjige.Contains(knjiga))
+                return "Autor nema tu knjigu.";
+
+            autor.Knjige.Remove(knjiga);
+            knjiga.Autori.Remove(autor);
+            _knjigaDao.Update(knjiga);
+            return null;
+        }
         public bool Delete(int id)
         {
             Autor? autor = _dao.GetById(id);

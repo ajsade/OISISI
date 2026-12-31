@@ -24,7 +24,8 @@
 
         </StackPanel>
 
-        <TextBlock Text="Da li ste sigurni da želite da poništite kupovinu?"
+        <TextBlock x:Name="PorukaTextBlock"
+                   Text="Da li ste sigurni da želite da poništite kupovinu?"
                    TextWrapping="Wrap"
                    TextAlignment="Center"
                    VerticalAlignment="Center"/>
