@@ -1,4 +1,6 @@
-﻿using System.Windows;
+﻿using System.Collections.ObjectModel;
+using System.Globalization;
+using System.Windows;
 using System.Windows.Controls;
 using Core.Models;
 using WpfClient.Controllers;
@@ -14,6 +16,12 @@ namespace WpfClient.Views
 
         // vrijednosti za padajucu listu statusa (Redovan, Vip)
         public Array StatusiPosetioca { get; } = Enum.GetValues(typeof(StatusPosetioca));
+
+        // kupovine posetioca za tab "Kupljene" (tabela je vezana na ovu listu preko Binding-a)
+        public ObservableCollection<KupovinaDTO> Kupljene { get; } = new ObservableCollection<KupovinaDTO>();
+
+        // pravi posetilac iz Core-a (null pri dodavanju), iz njega citamo kupovine
+        private readonly Core.Models.Posetilac? _posetilacModel;
 
         private readonly PosetilacController _controller;
 
@@ -39,9 +47,71 @@ namespace WpfClient.Views
             {
                 Posetilac = new PosetilacDTO(posetilac);
                 Title = "Izmjena posetioca";
+                _posetilacModel = posetilac;
+                OsvjeziKupljene();
             }
 
             DataContext = this;
+        }
+
+        // Puni tabelu "Kupljene" iz kupovina posetioca i racuna prosjecnu ocjenu i potrosnju
+        private void OsvjeziKupljene()
+        {
+            Kupljene.Clear();
+
+            if (_posetilacModel == null)
+                return;
+
+            foreach (Kupovina kupovina in _posetilacModel.Kupovine)
+                Kupljene.Add(new KupovinaDTO(kupovina));
+
+            if (Kupljene.Count == 0)
+            {
+                ProsecnaOcenaTextBlock.Text = "Prosečna ocena: -";
+                PotrosenoTextBlock.Text = "Potrošeno: 0 RSD";
+                return;
+            }
+
+            double prosek = Kupljene.Average(k => k.Ocena);
+            decimal ukupno = Kupljene.Sum(k => k.Cena);
+
+            ProsecnaOcenaTextBlock.Text =
+                "Prosečna ocena: " + prosek.ToString("0.0", CultureInfo.InvariantCulture);
+            PotrosenoTextBlock.Text =
+                "Potrošeno: " + ukupno.ToString("0.##", CultureInfo.InvariantCulture) + " RSD";
+        }
+
+        // Dugme "Ponisti kupovinu" (spec 8.14)
+        private void PonistiKupovinu_Click(object sender, RoutedEventArgs e)
+        {
+            if (_posetilacModel == null)
+                return;
+
+            if (KupljeneGrid.SelectedItem is not KupovinaDTO izabrana)
+            {
+                MessageBox.Show("Izaberite knjigu čiju kupovinu želite da poništite.",
+                    "Poništi kupovinu", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            // modalni dijalog za potvrdu, centriran u odnosu na ovaj prozor
+            PonistiKupovinuDijalog dijalog = new PonistiKupovinuDijalog();
+            dijalog.Owner = this;
+
+            if (dijalog.ShowDialog() != true)
+                return;
+
+            string? greska = _controller.PonistiKupovinu(_posetilacModel.Id, izabrana.Id);
+
+            if (greska != null)
+            {
+                MessageBox.Show(greska, "Greska",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            // kupovina je nestala iz modela, pa tabelu i zbir punimo iznova
+            OsvjeziKupljene();
         }
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)

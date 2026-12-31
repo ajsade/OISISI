@@ -12,10 +12,10 @@ namespace WpfClient.Controllers
         private readonly PosetilacDao _dao;
         private readonly PosetilacService _service;
 
-        public PosetilacController(PosetilacDao dao, KnjigaDao knjigaDao)
+        public PosetilacController(PosetilacDao dao, KnjigaDao knjigaDao, KupovinaDao kupovinaDao)
         {
             _dao = dao;
-            _service = new PosetilacService(dao, knjigaDao);
+            _service = new PosetilacService(dao, knjigaDao, kupovinaDao);
         }
 
         public List<Posetilac> GetAll()
@@ -48,6 +48,12 @@ namespace WpfClient.Controllers
         public string? Update(Posetilac posetilac)
         {
             return _service.Update(posetilac);
+        }
+
+        // Vraca tekst greske ili null ako je kupovina poništena
+        public string? PonistiKupovinu(int posetilacId, int kupovinaId)
+        {
+            return _service.PonistiKupovinu(posetilacId, kupovinaId);
         }
 
         public bool Delete(int id)

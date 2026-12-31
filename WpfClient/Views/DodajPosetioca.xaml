@@ -127,8 +127,41 @@
             </TabItem>
 
             <TabItem x:Name="KupljeneTab" Header="Kupljene">
-                <TextBlock Text="Lista kupljenih knjiga biće prikazana u završnoj fazi."
-                           Margin="15" TextWrapping="Wrap"/>
+                <DockPanel Margin="10">
+
+                    <!-- dugme iznad tabele (slika 8) -->
+                    <Button DockPanel.Dock="Top"
+                            Content="Poništi _kupovinu"
+                            HorizontalAlignment="Left"
+                            Padding="10,3" Margin="0,0,0,10"
+                            Click="PonistiKupovinu_Click"/>
+
+                    <!-- prosjecna ocjena i potrosnja, dole desno (slika 8) -->
+                    <StackPanel DockPanel.Dock="Bottom"
+                                HorizontalAlignment="Right"
+                                Margin="0,10,0,0">
+                        <TextBlock x:Name="ProsecnaOcenaTextBlock" Text="Prosečna ocena: -"/>
+                        <TextBlock x:Name="PotrosenoTextBlock" Text="Potrošeno: 0 RSD"/>
+                    </StackPanel>
+
+                    <!-- tabela vezana (Binding) na listu Kupljene iz DodajPosetioca.xaml.cs -->
+                    <DataGrid x:Name="KupljeneGrid"
+                              ItemsSource="{Binding Kupljene}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              CanUserAddRows="False"
+                              HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="*"/>
+                            <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="2*"/>
+                            <DataGridTextColumn Header="Datum" Binding="{Binding Datum, StringFormat={}{0:dd.MM.yyyy.}}" Width="*"/>
+                            <DataGridTextColumn Header="Ocena" Binding="{Binding Ocena}" Width="0.6*"/>
+                            <DataGridTextColumn Header="Cena" Binding="{Binding Cena}" Width="0.8*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                </DockPanel>
             </TabItem>
 
             <TabItem x:Name="ZeljeTab" Header="Želje">

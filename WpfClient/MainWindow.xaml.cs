@@ -43,7 +43,7 @@ namespace WpfClient
             _knjigaController = new KnjigaController(_knjigaDao, _izdavacDao, _autorDao, _kupovinaDao);
             KnjigePanel.PostaviKontroler(_knjigaController);
 
-            _posetilacController = new PosetilacController(_posetilacDao, _knjigaDao);
+            _posetilacController = new PosetilacController(_posetilacDao, _knjigaDao, _kupovinaDao);
             PosetiociPanel.PostaviKontroler(_posetilacController);
 
             // prozor zauzima 3/4 sirine i visine ekrana (centriranje je u XAML-u)
