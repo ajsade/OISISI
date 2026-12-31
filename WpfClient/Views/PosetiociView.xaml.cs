@@ -18,6 +18,9 @@ namespace WpfClient.Views
 
         private PosetilacController? _controller;
 
+        // trenutni upit pretrage (prazan = prikazi sve); Update() ga primjenjuje pri svakom osvjezavanju
+        private string _upit = "";
+
         public PosetiociView()
         {
             InitializeComponent();
@@ -32,6 +35,13 @@ namespace WpfClient.Views
             Update();
         }
 
+        // Poziva je glavni prozor kad se klikne dugme za pretragu (ili Ctrl+F / Enter)
+        public void Pretrazi(string upit)
+        {
+            _upit = upit;
+            Update();
+        }
+
         // poziva je Subject (preko DAO-a) svaki put kad se posetioci promijene
         public void Update()
         {
@@ -40,7 +50,7 @@ namespace WpfClient.Views
 
             Posetioci.Clear();
 
-            foreach (Posetilac posetilac in _controller.GetAll())
+            foreach (Posetilac posetilac in _controller.Pretrazi(_upit))
             {
                 Posetioci.Add(new PosetilacDTO(posetilac));
             }

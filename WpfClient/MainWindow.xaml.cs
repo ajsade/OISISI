@@ -318,6 +318,20 @@ namespace WpfClient
             }
         }
 
+        // ---------- Pretraga ----------
+
+        // Dugme za pretragu / Ctrl+F / Enter u polju: pretrazuje entitete u izabranom tabu.
+        private void Pretrazi_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            string upit = PretragaTextBox.Text;
+
+            if (GlavniTabControl.SelectedItem == PosetiociTab)
+            {
+                PosetiociPanel.Pretrazi(upit);
+            }
+            // pretraga autora i knjiga se dodaje ovdje, kao nova grana (else if)
+        }
+
         // ---------- Help ----------
 
         // Help -> About (F1): verzija, kratak opis aplikacije i biografije autora.

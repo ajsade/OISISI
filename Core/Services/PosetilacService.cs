@@ -150,6 +150,47 @@ namespace Core.Services
             return null;
         }
 
+        // Pretraga posetilaca (spec 8.19). Upit je jedna, dvije ili tri rijeci razdvojene zarezima:
+        //   1 rijec  -> prezime sadrzi rijec
+        //   2 rijeci -> prezime sadrzi prvu, ime sadrzi drugu
+        //   3 rijeci -> broj clanske karte sadrzi prvu, ime drugu, prezime trecu
+        // Pretraga ne pravi razliku izmedju velikih i malih slova. Prazan upit vraca sve posetioce.
+        public List<Posetilac> Pretrazi(string? upit)
+        {
+            List<Posetilac> svi = _dao.GetAll();
+
+            if (string.IsNullOrWhiteSpace(upit))
+                return svi;
+
+            // razdvoji po zarezu, skini razmake i izbaci prazne rijeci
+            string[] reci = upit.Split(',')
+                .Select(r => r.Trim())
+                .Where(r => r.Length > 0)
+                .ToArray();
+
+            if (reci.Length == 0)
+                return svi;
+
+            // vise od tri rijeci nije validan upit
+            if (reci.Length > 3)
+                return new List<Posetilac>();
+
+            StringComparison bezRazlike = StringComparison.OrdinalIgnoreCase;
+
+            return svi.Where(p =>
+            {
+                if (reci.Length == 1)
+                    return p.Prezime.Contains(reci[0], bezRazlike);
+
+                if (reci.Length == 2)
+                    return p.Prezime.Contains(reci[0], bezRazlike)
+                        && p.Ime.Contains(reci[1], bezRazlike);
+
+                return p.BrojClanskeKarte.Contains(reci[0], bezRazlike)
+                    && p.Ime.Contains(reci[1], bezRazlike)
+                    && p.Prezime.Contains(reci[2], bezRazlike);
+            }).ToList();
+        }
         public bool Delete(int id)
         {
             Posetilac? posetilac = _dao.GetById(id);
