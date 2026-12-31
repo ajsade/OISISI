@@ -22,7 +22,7 @@ namespace WpfClient
         private readonly KupovinaDao _kupovinaDao = new KupovinaDao();
 
         private readonly AutorController _autorController;
-
+        private readonly IzdavacController _izdavacController;
         private readonly KnjigaController _knjigaController;
         private readonly PosetilacController _posetilacController;
         public MainWindow()
@@ -37,6 +37,7 @@ namespace WpfClient
                 _posetilacDao.GetAll(),
                 _kupovinaDao.GetAll());
 
+            _izdavacController = new IzdavacController(_izdavacDao);
             _autorController = new AutorController(_autorDao, _izdavacDao, _knjigaDao);
             AutoriPanel.PostaviKontroler(_autorController);
 
@@ -145,13 +146,17 @@ namespace WpfClient
         private void OtvoriIzdavace_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             // novi prozor, a unutar njega prikaz izdavaca (za sada prazan okvir)
+            // novi prozor, a unutar njega prikaz izdavaca i autora izabranog izdavaca (spec 8.26)
+            IzdavaciView pregled = new IzdavaciView();
+            pregled.PostaviKontroler(_izdavacController);
+
             Window prozor = new Window
             {
                 Title = "Izdavači",
-                Content = new IzdavaciView(),
+                Content = pregled,
                 Owner = this,                                          // pripada glavnom prozoru
                 Width = 600,
-                Height = 400,
+                Height = 500,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner // centriran u odnosu na glavni
             };
 
