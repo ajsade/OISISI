@@ -4,25 +4,27 @@ using Core.Observer;
 
 namespace Core.Services
 {
-    public class PosetilacService 
+    public class PosetilacService
     {
         private readonly IPosetilacDao _dao;
         private readonly IKnjigaDao _knjigaDao; // treba nam da skinemo posetioca sa lista zelja knjiga
+        private readonly IKupovinaDao _kupovinaDao; // treba nam za ponistavanje kupovine
 
-        public PosetilacService(IPosetilacDao dao, IKnjigaDao knjigaDao)
+        public PosetilacService(IPosetilacDao dao, IKnjigaDao knjigaDao, IKupovinaDao kupovinaDao)
         {
             _dao = dao;
             _knjigaDao = knjigaDao;
+            _kupovinaDao = kupovinaDao;
         }
 
         public List<Posetilac> GetAll()
-            //"pita" DAO za sve posjetioce 
+        //"pita" DAO za sve posjetioce 
         {
             return _dao.GetAll();
         }
 
         public Posetilac? GetById(int id)
-            //za jednog
+        //za jednog
         {
             return _dao.GetById(id);
         }
@@ -70,6 +72,40 @@ namespace Core.Services
                 return "Drugi posetilac već ima taj broj članske karte.";
             }
 
+            _dao.Update(posetilac);
+            return null;
+        }
+
+        // Ponistavanje kupovine (spec 8.14): kupovina se brise, a knjiga se vraca na listu zelja posetioca.
+        // Vraca tekst greske ili null ako je sve uspjelo.
+        public string? PonistiKupovinu(int posetilacId, int kupovinaId)
+        {
+            Posetilac? posetilac = _dao.GetById(posetilacId);
+            if (posetilac == null)
+                return "Posetilac ne postoji.";
+
+            Kupovina? kupovina = posetilac.Kupovine.FirstOrDefault(k => k.Id == kupovinaId);
+            if (kupovina == null || kupovina.Knjiga == null)
+                return "Kupovina ne postoji.";
+
+            Knjiga knjiga = kupovina.Knjiga;
+
+            // 1) brisanje kupovine (KupovinaDao sam skida veze i snima kupovine.txt)
+            if (!_kupovinaDao.Delete(kupovinaId))
+                return "Kupovina nije mogla biti poništena.";
+
+            // 2) knjiga ide na listu zelja posetioca (veza u oba smjera)
+            if (!posetilac.ListaZelja.Contains(knjiga))
+                posetilac.ListaZelja.Add(knjiga);
+            if (!knjiga.ListaZelja.Contains(posetilac))
+                knjiga.ListaZelja.Add(posetilac);
+
+            // 3) nova prosecna ocjena posetioca (0 ako nema vise kupovina)
+            posetilac.ProsecnaOcena = posetilac.Kupovine.Count == 0
+                ? 0
+                : posetilac.Kupovine.Average(k => k.Ocena);
+
+            // 4) snimi posetioca (lista zelja i ocjena) i javi tabeli da se osvjezi
             _dao.Update(posetilac);
             return null;
         }
