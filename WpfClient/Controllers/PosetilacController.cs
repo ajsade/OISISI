@@ -74,6 +74,13 @@ namespace WpfClient.Controllers
         {
             return _service.Pretrazi(upit);
         }
+
+        // Jedna stranica posetilaca: pretraga + sortiranje + paginacija (spec 8.20)
+        public (List<Posetilac> Stavke, int Strana, int UkupnoStrana) PrikaziStranicu(
+            string? upit, string? kolona, bool rastuce, int strana, int velicinaStrane)
+        {
+            return _service.PrikaziStranicu(upit, kolona, rastuce, strana, velicinaStrane);
+        }
         public bool Delete(int id)
         {
             return _service.Delete(id);

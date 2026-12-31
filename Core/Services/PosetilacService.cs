@@ -191,6 +191,58 @@ namespace Core.Services
                     && p.Prezime.Contains(reci[2], bezRazlike);
             }).ToList();
         }
+
+        // Jedna stranica posetilaca (spec 8.20): prvo pretraga, pa sortiranje, pa izbor stranice.
+        // Tako pretraga, sortiranje i paginacija rade zajedno i ne kvare jedno drugo.
+        // kolona je naziv svojstva posetioca po kojem se sortira (null = bez sortiranja).
+        public (List<Posetilac> Stavke, int Strana, int UkupnoStrana) PrikaziStranicu(
+            string? upit, string? kolona, bool rastuce, int strana, int velicinaStrane)
+        {
+            List<Posetilac> rezultat = Sortiraj(Pretrazi(upit), kolona, rastuce);
+
+            int ukupnoStrana = Math.Max(1, (int)Math.Ceiling(rezultat.Count / (double)velicinaStrane));
+            strana = Math.Clamp(strana, 1, ukupnoStrana);
+
+            List<Posetilac> stavke = rezultat
+                .Skip((strana - 1) * velicinaStrane)
+                .Take(velicinaStrane)
+                .ToList();
+
+            return (stavke, strana, ukupnoStrana);
+        }
+
+        // Sortiranje (spec 8.20): tekst se poredi abecedno (bez razlike velikih i malih slova),
+        // a brojevi (godina clanstva, prosjecna ocjena) brojcano.
+        private static List<Posetilac> Sortiraj(List<Posetilac> lista, string? kolona, bool rastuce)
+        {
+            StringComparer tekst = StringComparer.CurrentCultureIgnoreCase;
+
+            switch (kolona)
+            {
+                case "BrojClanskeKarte":
+                    return Poredi(lista, p => p.BrojClanskeKarte, tekst, rastuce);
+                case "Ime":
+                    return Poredi(lista, p => p.Ime, tekst, rastuce);
+                case "Prezime":
+                    return Poredi(lista, p => p.Prezime, tekst, rastuce);
+                case "Status":
+                    return Poredi(lista, p => p.Status.ToString(), tekst, rastuce);
+                case "TrenutnaGodinaClanstva":
+                    return Poredi(lista, p => p.TrenutnaGodinaClanstva, Comparer<int>.Default, rastuce);
+                case "ProsecnaOcena":
+                    return Poredi(lista, p => p.ProsecnaOcena, Comparer<double>.Default, rastuce);
+                default:
+                    return lista;
+            }
+        }
+
+        private static List<Posetilac> Poredi<T>(
+            List<Posetilac> lista, Func<Posetilac, T> kljuc, IComparer<T> poredjenje, bool rastuce)
+        {
+            return (rastuce
+                ? lista.OrderBy(kljuc, poredjenje)
+                : lista.OrderByDescending(kljuc, poredjenje)).ToList();
+        }
         public bool Delete(int id)
         {
             Posetilac? posetilac = _dao.GetById(id);
