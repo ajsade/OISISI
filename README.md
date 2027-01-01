@@ -9,7 +9,9 @@ Projekat iz predmeta Osnovi informacionih sistema i softverskog inzenjerstva.
 - `WpfClient` - graficki klijent (WPF)
   - `Controllers` - kontroleri (rade sa pravim objektima modela)
   - `DTO` - klase koje koristi samo graficki sloj (`PosetilacDTO`, `AutorDTO`, `KnjigaDTO`)
-  - `Views` - tabovi (`PosetiociView`, `AutoriView`, `KnjigeView`) i dijalozi za dodavanje i izmjenu
+  - `Views` - tabovi (`PosetiociView`, `AutoriView`, `KnjigeView`), prikaz izdavaca (`IzdavaciView`),
+    dijalozi za dodavanje i izmjenu i dodatni prozori (posetioci autora, poredjenje posetilaca)
+  - `Localization` - lokalizacija (`TranslationSource`, `Resources.resx` za srpski, `Resources.en-US.resx` za engleski)
 
 ## Model podataka
 
@@ -42,6 +44,29 @@ Projekat iz predmeta Osnovi informacionih sistema i softverskog inzenjerstva.
 Preuzeti dijelovi koda (Observer, DTO sa validacijom, kontroleri, prozori) rade se po uzoru na primjere sa vjezbi
 i oznaceni su komentarom iznad koda.
 
+## Zavrsna faza
+
+- **Posetioci**: tab "Kupljene" (tabela, prosjecna ocjena, potrosnja, ponistavanje kupovine) i tab "Zelje"
+  (tabela i dodavanje knjige na listu zelja) u dijalogu izmjene posetioca; pretraga
+  (`Prezime`, `Prezime,Ime` ili `Broj karte,Ime,Prezime`), sortiranje klikom na zaglavlje kolone i
+  paginacija (16 posetilaca po stranici). Pretraga, sortiranje i stranice rade zajedno u `PosetilacService.PrikaziStranicu`.
+- **Autori**: tab "Knjige" u dijalogu izmjene autora sa dodavanjem i uklanjanjem knjige (veza se azurira sa obje strane).
+- **Izdavaci**: poseban prozor (File > Open > Izdavaci) sa izdavacima, autorima izabranog izdavaca i dugmetom
+  "Postavi za sefa izdavaca" (sef mora biti autor izdavaca sa najmanje 5 godina iskustva).
+- **Posetioci autora** (Edit > Posetioci autora, Ctrl+P): posetioci koji na listi zelja imaju bar jednu knjigu izabranog autora.
+- **Poredjenje posetilaca po knjigama** (Edit > Poredjenje posetilaca po knjigama, Ctrl+K): za dvije izabrane knjige
+  prikazuje posetioce koji obje imaju na listi zelja i posetioce koji su kupili prvu, a nisu drugu (`PoredjenjeService`).
+- **Lokalizacija** (spec 8.32): srpski i engleski, jezik se mijenja u bilo kom trenutku iz menija Jezik
+  (Ctrl+Shift+S srpski, Ctrl+Shift+E engleski), bez restarta. Radi po uzoru na `LocalizationExample` sa vjezbi 8:
+  - `TranslationSource` cuva trenutni jezik i vraca prevod po kljucu iz `Resources.resx` / `Resources.en-US.resx`.
+  - U XAML-u se tekst veze izrazom `{ns:Loc Kljuc}` (`LocExtension`), pa se sam promijeni sa jezikom.
+    Tako su prevedeni meniji, tooltipovi, zaglavlja tabela, oznake, dugmad, tabovi i naslovi prozora.
+  - U C# kodu se poruke i naslovi dijaloga uzimaju sa `T("Kljuc")` i `F("Kljuc", vrijednosti)`.
+  - Poruke gresaka koje vracaju servisi (`Core`) ostaju na srpskom, a `TranslationSource.Prevedi` ih prevodi tek pri prikazu,
+    pa `Core` i `ConsoleClient` nisu mijenjani. Poruka bez prevoda se prikazuje kakva jeste.
+  - Svaki novi prozor mora koristiti isti obrazac: novi tekstovi se dodaju u oba `.resx` fajla sa istim kljucem.
+  - Podaci iz fajlova (npr. status `Redovan`/`Vip`, datumi) se ne prevode.
+
 ## Podjela posla
 
 ### Vanja Samardzic
@@ -59,6 +84,15 @@ i oznaceni su komentarom iznad koda.
   - prikaz posetilaca: `PosetilacDTO`, `PosetilacController`, `PosetiociView`
   - dodavanje, izmjena i brisanje posetilaca sa validacijom: `DodajPosetioca`
   - dodavanje i izmjena knjige: `DodajKnjigu`, prosirenje `KnjigaDTO` (validacija, izdavac, autori) i `KnjigaController`
+- Zavrsna faza:
+  - prikaz kupljenih knjiga i ponistavanje kupovine (`PonistiKupovinuDijalog`)
+  - dodavanje knjige na listu zelja (`DodajNaListuZeljaDijalog`), a tabela liste zelja je napravljena kao osnova za dio kolege
+  - pretraga i sortiranje posetilaca sa paginacijom (`PosetilacService.PrikaziStranicu`)
+  - knjige autora: prikaz, dodavanje i uklanjanje (`AutorService`), tab "Knjige" u `DodajAutora`
+  - postavljanje sefa izdavaca (`IzdavacService.PostaviSefa`, `IzdavaciView`, `IzdavacController`)
+  - posetioci autora (`PosetiociAutoraProzor`) i poredjenje posetilaca (`PoredjenjeService`, `PoredjenjePosetilacaProzor`)
+  - Save i About u glavnom prozoru
+  - lokalizacija: infrastruktura (`Localization`) i prevod svih postojecih prozora (zajednicka funkcionalnost)
 
 ### Ajsa Demirovic
 
