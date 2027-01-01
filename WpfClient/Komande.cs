@@ -47,6 +47,11 @@ namespace WpfClient
             "Delete", "Obrisi", typeof(Komande),
             new InputGestureCollection { new KeyGesture(Key.D, ModifierKeys.Control) });
 
+        // Posetioci koji na listi zelja imaju knjige izabranog autora (spec 8.27): Ctrl+P
+        public static readonly RoutedUICommand PosetiociAutora = new RoutedUICommand(
+            "Posetioci autora", "PosetiociAutora", typeof(Komande),
+            new InputGestureCollection { new KeyGesture(Key.P, ModifierKeys.Control) });
+
         public static readonly RoutedUICommand ODijalogu = new RoutedUICommand(
             "About", "ODijalogu", typeof(Komande),
             new InputGestureCollection { new KeyGesture(Key.F1) });
