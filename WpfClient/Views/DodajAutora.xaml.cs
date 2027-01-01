@@ -1,4 +1,5 @@
-﻿using System;
+﻿using static WpfClient.Localization.TranslationSource;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Text;
@@ -45,7 +46,7 @@ namespace WpfClient.Views
             if (autor != null)
             {
                 Autor = new AutorDTO(autor);
-                Title = "Izmena autora";
+                Title = T("Naslov_IzmenaAutora");
                 _autorModel = autor;
                 OsvjeziKnjige();
             }
@@ -78,13 +79,13 @@ namespace WpfClient.Views
 
             if (dostupne.Count == 0)
             {
-                MessageBox.Show("Nema knjiga koje se mogu dodati autoru.",
-                    "Dodavanje knjige", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(T("Msg_NemaKnjigaAutor"),
+                    T("Naslov_DodavanjeKnjige"), MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
             // isti dijalog kao za listu zelja, samo sa dugmetom "Potvrdi"
-            DodajNaListuZeljaDijalog dijalog = new DodajNaListuZeljaDijalog(dostupne, "_Potvrdi");
+            DodajNaListuZeljaDijalog dijalog = new DodajNaListuZeljaDijalog(dostupne, T("Btn_Potvrdi"));
             dijalog.Owner = this;
 
             if (dijalog.ShowDialog() != true || dijalog.IzabranaKnjiga == null)
@@ -94,7 +95,7 @@ namespace WpfClient.Views
 
             if (greska != null)
             {
-                MessageBox.Show(greska, "Greska",
+                MessageBox.Show(Prevedi(greska), T("Naslov_Greska"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
@@ -110,14 +111,14 @@ namespace WpfClient.Views
 
             if (KnjigeGrid.SelectedItem is not KnjigaAutoraDTO izabrana)
             {
-                MessageBox.Show("Izaberite knjigu koju želite da uklonite.",
-                    "Ukloni knjigu", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(T("Msg_IzaberiKnjiguUkloni"),
+                    T("Naslov_UkloniKnjigu"), MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
             // dijalog za potvrdu (slika 18), centriran u odnosu na ovaj prozor
             PonistiKupovinuDijalog dijalog = new PonistiKupovinuDijalog(
-                "Uklanjanje knjige", "Da li ste sigurni da želite da uklonite knjigu?");
+                T("Naslov_UklanjanjeKnjige"), T("Msg_UkloniKnjigu"));
             dijalog.Owner = this;
 
             if (dijalog.ShowDialog() != true)
@@ -127,7 +128,7 @@ namespace WpfClient.Views
 
             if (greska != null)
             {
-                MessageBox.Show(greska, "Greska",
+                MessageBox.Show(Prevedi(greska), T("Naslov_Greska"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
@@ -149,7 +150,7 @@ namespace WpfClient.Views
 
             if (greska != null)
             {
-                MessageBox.Show(greska, "Greska",
+                MessageBox.Show(Prevedi(greska), T("Naslov_Greska"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }

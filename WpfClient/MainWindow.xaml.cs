@@ -7,6 +7,8 @@ using Core.Services;
 using WpfClient.Controllers;
 using WpfClient.Views;
 using WpfClient.DTO;
+using WpfClient.Localization;
+using static WpfClient.Localization.TranslationSource;
 
 namespace WpfClient
 {
@@ -59,8 +61,6 @@ namespace WpfClient
             _sat.Start();
 
             OsvjeziDatumIVrijeme();
-            OsvjeziNazivTaba();
-            Loaded += (s, e) => OsvjeziNazivTaba();
         }
 
         // ---------- status bar ----------
@@ -72,27 +72,8 @@ namespace WpfClient
             VrijemeTextBlock.Text = sada.ToString("HH:mm:ss");
         }
 
-        private void OsvjeziNazivTaba()
-        {
-            if (TabTextBlock == null)
-            {
-                return; // SelectionChanged se moze pozvati prije nego sto je prozor sklopljen
-            }
-
-            if (GlavniTabControl.SelectedItem is TabItem tab)
-            {
-                TabTextBlock.Text = tab.Header?.ToString() ?? "";
-            }
-        }
-
-        private void GlavniTabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            // ovaj dogadjaj stize i iz kontrola unutar taba, pa gledamo samo izbor taba
-            if (e.Source == GlavniTabControl)
-            {
-                OsvjeziNazivTaba();
-            }
-        }
+        // Naziv otvorenog taba u status baru je vezan (Binding) na Header izabranog taba (vidi MainWindow.xaml),
+        // pa se sam promijeni kad se promijeni jezik ili tab.
 
         // ---------- File ----------
 
@@ -126,7 +107,7 @@ namespace WpfClient
             _posetilacDao.Save();
             _kupovinaDao.Save();
 
-            MessageBox.Show("Podaci su sačuvani.", "Save",
+            MessageBox.Show(T("Msg_Sacuvano"), T("Naslov_Sacuvano"),
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
@@ -154,13 +135,15 @@ namespace WpfClient
 
             Window prozor = new Window
             {
-                Title = "Izdavači",
                 Content = pregled,
                 Owner = this,                                          // pripada glavnom prozoru
                 Width = 600,
                 Height = 500,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner // centriran u odnosu na glavni
             };
+
+            // naslov prozora je vezan na prevod, pa se mijenja sa jezikom
+            prozor.SetBinding(Window.TitleProperty, new LocExtension("Naslov_Izdavaci"));
 
             prozor.Show();
         }
@@ -178,7 +161,7 @@ namespace WpfClient
             {
                 if (AutoriPanel.IzabraniAutor == null)
                 {
-                    MessageBox.Show("Izaberite autora za izmenu.");
+                    MessageBox.Show(T("Msg_IzaberiAutoraIzmena"));
                     return;
                 }
 
@@ -196,7 +179,7 @@ namespace WpfClient
             {
                 if (PosetiociPanel.IzabraniPosetilac == null)
                 {
-                    MessageBox.Show("Izaberite posetioca za izmjenu.");
+                    MessageBox.Show(T("Msg_IzaberiPosetiocaIzmena"));
                     return;
                 }
 
@@ -214,7 +197,7 @@ namespace WpfClient
             {
                 if (KnjigePanel.IzabranaKnjiga == null)
                 {
-                    MessageBox.Show("Izaberite knjigu za izmjenu.");
+                    MessageBox.Show(T("Msg_IzaberiKnjiguIzmena"));
                     return;
                 }
 
@@ -236,16 +219,15 @@ namespace WpfClient
             {
                 if (PosetiociPanel.IzabraniPosetilac == null)
                 {
-                    MessageBox.Show("Izaberite posetioca za brisanje.");
+                    MessageBox.Show(T("Msg_IzaberiPosetiocaBrisanje"));
                     return;
                 }
 
                 PosetilacDTO izabrani = PosetiociPanel.IzabraniPosetilac;
 
                 MessageBoxResult odgovor = MessageBox.Show(
-                    "Da li ste sigurni da želite da obrišete posetioca "
-                        + izabrani.Ime + " " + izabrani.Prezime + "?",
-                    "Brisanje posetioca",
+                    F("Msg_ObrisiPosetioca", izabrani.Ime, izabrani.Prezime),
+                    T("Naslov_BrisanjePosetioca"),
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Question);
 
@@ -255,8 +237,8 @@ namespace WpfClient
                     if (!_posetilacController.Delete(izabrani.Id))
                     {
                         MessageBox.Show(
-                            "Posetilac se ne može obrisati jer ima kupovine.",
-                            "Greška",
+                            T("Msg_PosetilacImaKupovine"),
+                            T("Naslov_Greska"),
                             MessageBoxButton.OK,
                             MessageBoxImage.Warning);
                     }
@@ -268,16 +250,15 @@ namespace WpfClient
             {
                 if (AutoriPanel.IzabraniAutor == null)
                 {
-                    MessageBox.Show("Izaberite autora za brisanje.");
+                    MessageBox.Show(T("Msg_IzaberiAutoraBrisanje"));
                     return;
                 }
 
                 AutorDTO izabrani = AutoriPanel.IzabraniAutor;
 
                 MessageBoxResult odgovor = MessageBox.Show(
-                    "Da li ste sigurni da želite da obrišete autora "
-                    + izabrani.Ime + " " + izabrani.Prezime + "?",
-                    "Brisanje autora",
+                    F("Msg_ObrisiAutora", izabrani.Ime, izabrani.Prezime),
+                    T("Naslov_BrisanjeAutora"),
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Question);
 
@@ -286,8 +267,8 @@ namespace WpfClient
                     if (!_autorController.Delete(izabrani.Id))
                     {
                         MessageBox.Show(
-                            "Autor nije pronađen ili je povezan sa knjigama ili izdavačem.",
-                            "Greška",
+                            T("Msg_AutorNijeObrisan"),
+                            T("Naslov_Greska"),
                             MessageBoxButton.OK,
                             MessageBoxImage.Warning);
                     }
@@ -298,16 +279,15 @@ namespace WpfClient
             {
                 if (KnjigePanel.IzabranaKnjiga == null)
                 {
-                    MessageBox.Show("Izaberite knjigu za brisanje.");
+                    MessageBox.Show(T("Msg_IzaberiKnjiguBrisanje"));
                     return;
                 }
 
                 KnjigaDTO izabrana = KnjigePanel.IzabranaKnjiga;
 
                 MessageBoxResult odgovor = MessageBox.Show(
-                    "Da li ste sigurni da želite da obrišete knjigu "
-                    + izabrana.Naziv + "?",
-                    "Brisanje knjige",
+                    F("Msg_ObrisiKnjigu", izabrana.Naziv),
+                    T("Naslov_BrisanjeKnjige"),
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Question);
 
@@ -316,8 +296,8 @@ namespace WpfClient
                     if (!_knjigaController.Delete(izabrana.Id))
                     {
                         MessageBox.Show(
-                            "Knjiga nije pronađena ili je povezana sa kupovinama ili listama želja.",
-                            "Greška",
+                            T("Msg_KnjigaNijeObrisana"),
+                            T("Naslov_Greska"),
                             MessageBoxButton.OK,
                             MessageBoxImage.Warning);
                     }
@@ -344,7 +324,7 @@ namespace WpfClient
         {
             if (GlavniTabControl.SelectedItem != AutoriTab || AutoriPanel.IzabraniAutor == null)
             {
-                MessageBox.Show("Izaberite autora u tabu Autori.", "Posetioci autora",
+                MessageBox.Show(T("Msg_IzaberiAutoraUTabu"), T("Naslov_PosetiociAutora"),
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -367,6 +347,19 @@ namespace WpfClient
             prozor.Show();
         }
 
+        // ---------- Jezik (spec 8.32) ----------
+
+        // Jezik | Srpski (Ctrl+Shift+S) i Jezik | Engleski (Ctrl+Shift+E): mijenja jezik odmah, bez restarta
+        private void Srpski_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            ((App)Application.Current).ChangeLanguage(App.SRB);
+        }
+
+        private void Engleski_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            ((App)Application.Current).ChangeLanguage(App.ENG);
+        }
+
         // ---------- Help ----------
 
         // Help -> About (F1): verzija, kratak opis aplikacije i biografije autora.
@@ -375,21 +368,21 @@ namespace WpfClient
             // svaki element niza je jedan red teksta, a "" je prazan red izmedju pasusa
             string[] redovi =
             {
-                "Sajam knjiga",
-                "Verzija 1.0",
+                T("AppNaziv"),
+                T("About_Verzija"),
                 "",
-                "Aplikacija za administraciju sajma knjiga: evidencija posetilaca, autora, knjiga i izdavaca.",
+                T("About_Opis"),
                 "",
-                "Autori:",
+                T("About_Autori"),
                 "",
                 "Vanja Samardžić",
-                "Studentkinja treće godine Fakulteta tehničkih nauka u Novom Sadu, na smjeru Računarstvo i automatika.",
+                T("About_Vanja"),
                 "",
                 "Ajsa Demirović",
-                "Studentkinja Fakulteta tehničkih nauka u Novom Sadu, na smjeru Računarstvo i automatika."
+                T("About_Ajsa")
             };
 
-            MessageBox.Show(string.Join(Environment.NewLine, redovi), "About",
+            MessageBox.Show(string.Join(Environment.NewLine, redovi), T("Naslov_ONama"),
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }

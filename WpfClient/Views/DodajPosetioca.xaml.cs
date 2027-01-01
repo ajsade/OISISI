@@ -1,4 +1,5 @@
-﻿using System.Collections.ObjectModel;
+﻿using static WpfClient.Localization.TranslationSource;
+using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
@@ -49,7 +50,7 @@ namespace WpfClient.Views
             if (posetilac != null)
             {
                 Posetilac = new PosetilacDTO(posetilac);
-                Title = "Izmjena posetioca";
+                Title = T("Naslov_IzmjenaPosetioca");
                 _posetilacModel = posetilac;
                 OsvjeziKupljene();
                 OsvjeziZelje();
@@ -71,8 +72,8 @@ namespace WpfClient.Views
 
             if (Kupljene.Count == 0)
             {
-                ProsecnaOcenaTextBlock.Text = "Prosečna ocena: -";
-                PotrosenoTextBlock.Text = "Potrošeno: 0 RSD";
+                ProsecnaOcenaTextBlock.Text = F("Txt_ProsecnaOcena", "-");
+                PotrosenoTextBlock.Text = F("Txt_Potroseno", "0");
                 return;
             }
 
@@ -80,9 +81,9 @@ namespace WpfClient.Views
             decimal ukupno = Kupljene.Sum(k => k.Cena);
 
             ProsecnaOcenaTextBlock.Text =
-                "Prosečna ocena: " + prosek.ToString("0.0", CultureInfo.InvariantCulture);
+                F("Txt_ProsecnaOcena", prosek.ToString("0.0", CultureInfo.InvariantCulture));
             PotrosenoTextBlock.Text =
-                "Potrošeno: " + ukupno.ToString("0.##", CultureInfo.InvariantCulture) + " RSD";
+                F("Txt_Potroseno", ukupno.ToString("0.##", CultureInfo.InvariantCulture));
         }
 
         // Puni tabelu "Zelje" knjigama sa liste zelja posetioca
@@ -110,8 +111,8 @@ namespace WpfClient.Views
 
             if (dostupne.Count == 0)
             {
-                MessageBox.Show("Nema knjiga koje se mogu dodati na listu želja.",
-                    "Dodavanje knjige", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(T("Msg_NemaKnjigaZelje"),
+                    T("Naslov_DodavanjeKnjige"), MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -125,7 +126,7 @@ namespace WpfClient.Views
 
             if (greska != null)
             {
-                MessageBox.Show(greska, "Greska",
+                MessageBox.Show(Prevedi(greska), T("Naslov_Greska"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
@@ -141,8 +142,8 @@ namespace WpfClient.Views
 
             if (KupljeneGrid.SelectedItem is not KupovinaDTO izabrana)
             {
-                MessageBox.Show("Izaberite knjigu čiju kupovinu želite da poništite.",
-                    "Poništi kupovinu", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(T("Msg_IzaberiKupovinu"),
+                    T("Naslov_PonistiKupovinu"), MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -157,7 +158,7 @@ namespace WpfClient.Views
 
             if (greska != null)
             {
-                MessageBox.Show(greska, "Greska",
+                MessageBox.Show(Prevedi(greska), T("Naslov_Greska"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
@@ -182,7 +183,7 @@ namespace WpfClient.Views
 
             if (greska != null)
             {
-                MessageBox.Show(greska, "Greska",
+                MessageBox.Show(Prevedi(greska), T("Naslov_Greska"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }

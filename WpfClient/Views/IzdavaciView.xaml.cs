@@ -1,4 +1,5 @@
-﻿using System.Collections.ObjectModel;
+﻿using static WpfClient.Localization.TranslationSource;
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using Core.Models;
@@ -87,14 +88,14 @@ namespace WpfClient.Views
 
             if (IzdavaciGrid.SelectedItem is not IzdavacDTO izdavac)
             {
-                MessageBox.Show("Izaberite izdavača.", "Postavljanje šefa",
+                MessageBox.Show(T("Msg_IzaberiIzdavaca"), T("Naslov_PostavljanjeSefa"),
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
             if (AutoriGrid.SelectedItem is not IzdavacAutorDTO autor)
             {
-                MessageBox.Show("Izaberite autora kojeg želite da postavite za šefa.", "Postavljanje šefa",
+                MessageBox.Show(T("Msg_IzaberiAutoraSef"), T("Naslov_PostavljanjeSefa"),
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -104,7 +105,7 @@ namespace WpfClient.Views
 
             if (greska != null)
             {
-                MessageBox.Show(greska, "Greška",
+                MessageBox.Show(Prevedi(greska), T("Naslov_Greska"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
 

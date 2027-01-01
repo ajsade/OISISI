@@ -1,7 +1,8 @@
 ﻿<Window x:Class="WpfClient.Views.DodajAutora"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Dodavanje autora"
+        xmlns:ns="clr-namespace:WpfClient.Localization"
+        Title="{ns:Loc Naslov_DodavanjeAutora}"
         Height="720" Width="500"
         WindowStartupLocation="CenterOwner">
 
@@ -30,11 +31,11 @@
                     Orientation="Horizontal"
                     HorizontalAlignment="Right">
 
-            <Button Content="Odustani"
+            <Button Content="{ns:Loc Btn_Odustani}"
                     Width="100" Margin="5"
                     IsCancel="True"/>
 
-            <Button Content="Potvrdi"
+            <Button Content="{ns:Loc Btn_Potvrdi}"
                     Width="100" Margin="5"
                     IsEnabled="{Binding Autor.IsValid}"
                     Click="Potvrdi_Click"/>
@@ -44,90 +45,90 @@
         <!-- dva taba: Informacije (forma) i Knjige (tabela knjiga autora), spec 8.21 -->
         <TabControl x:Name="TabKontrola">
 
-            <TabItem x:Name="InformacijeTab" Header="Informacije">
+            <TabItem x:Name="InformacijeTab" Header="{ns:Loc Tab_Informacije}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <Grid>
 
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="2*"/>
-                </Grid.ColumnDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="2*"/>
+                        </Grid.ColumnDefinitions>
 
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
 
-                <Label Grid.Row="0" Content="Ime:"/>
-                <TextBox Grid.Row="0" Grid.Column="1"
+                        <Label Grid.Row="0" Content="{ns:Loc Lbl_Ime}"/>
+                        <TextBox Grid.Row="0" Grid.Column="1"
                          Text="{Binding Autor.Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="1" Content="Prezime:"/>
-                <TextBox Grid.Row="1" Grid.Column="1"
+                        <Label Grid.Row="1" Content="{ns:Loc Lbl_Prezime}"/>
+                        <TextBox Grid.Row="1" Grid.Column="1"
                          Text="{Binding Autor.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="2" Content="Datum rođenja:"/>
-                <DatePicker Grid.Row="2" Grid.Column="1"
+                        <Label Grid.Row="2" Content="{ns:Loc Lbl_DatumRodjenja}"/>
+                        <DatePicker Grid.Row="2" Grid.Column="1"
                             Margin="0,3,0,22"
                             SelectedDate="{Binding Autor.DatumRodjenja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                             Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                             DateValidationError="Datum_DateValidationError"/>
 
-                <Label Grid.Row="3" Content="Ulica:"/>
-                <TextBox Grid.Row="3" Grid.Column="1"
+                        <Label Grid.Row="3" Content="{ns:Loc Lbl_Ulica}"/>
+                        <TextBox Grid.Row="3" Grid.Column="1"
                          Text="{Binding Autor.Ulica, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="4" Content="Broj:"/>
-                <TextBox Grid.Row="4" Grid.Column="1"
+                        <Label Grid.Row="4" Content="{ns:Loc Lbl_Broj}"/>
+                        <TextBox Grid.Row="4" Grid.Column="1"
                          Text="{Binding Autor.Broj, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="5" Content="Grad:"/>
-                <TextBox Grid.Row="5" Grid.Column="1"
+                        <Label Grid.Row="5" Content="{ns:Loc Lbl_Grad}"/>
+                        <TextBox Grid.Row="5" Grid.Column="1"
                          Text="{Binding Autor.Grad, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="6" Content="Država:"/>
-                <TextBox Grid.Row="6" Grid.Column="1"
+                        <Label Grid.Row="6" Content="{ns:Loc Lbl_Drzava}"/>
+                        <TextBox Grid.Row="6" Grid.Column="1"
                          Text="{Binding Autor.Drzava, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="7" Content="Telefon:"/>
-                <TextBox Grid.Row="7" Grid.Column="1"
+                        <Label Grid.Row="7" Content="{ns:Loc Lbl_Telefon}"/>
+                        <TextBox Grid.Row="7" Grid.Column="1"
                          Text="{Binding Autor.Telefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="8" Content="E-mail:"/>
-                <TextBox Grid.Row="8" Grid.Column="1"
+                        <Label Grid.Row="8" Content="{ns:Loc Lbl_Email}"/>
+                        <TextBox Grid.Row="8" Grid.Column="1"
                          Text="{Binding Autor.Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="9" Content="Broj lične karte:"/>
-                <TextBox Grid.Row="9" Grid.Column="1"
+                        <Label Grid.Row="9" Content="{ns:Loc Lbl_BrojLicneKarte}"/>
+                        <TextBox Grid.Row="9" Grid.Column="1"
                          Text="{Binding Autor.BrojLicneKarte, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="10" Content="Godine iskustva:"/>
-                <TextBox Grid.Row="10" Grid.Column="1"
+                        <Label Grid.Row="10" Content="{ns:Loc Lbl_GodineIskustva}"/>
+                        <TextBox Grid.Row="10" Grid.Column="1"
                          Text="{Binding Autor.GodineIskustva, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-            </Grid>
+                    </Grid>
                 </ScrollViewer>
             </TabItem>
 
-            <TabItem x:Name="KnjigeTab" Header="Knjige">
+            <TabItem x:Name="KnjigeTab" Header="{ns:Loc Tab_Knjige}">
                 <DockPanel Margin="10">
 
                     <!-- dva dugmeta iznad tabele (slika 16) -->
                     <StackPanel DockPanel.Dock="Top"
                                 Orientation="Horizontal"
                                 Margin="0,0,0,10">
-                        <Button Content="Dodaj knjigu" Padding="10,3" Margin="0,0,10,0"
+                        <Button Content="{ns:Loc Btn_DodajKnjigu}" Padding="10,3" Margin="0,0,10,0"
                                 Click="DodajKnjigu_Click"/>
-                        <Button Content="Ukloni knjigu" Padding="10,3"
+                        <Button Content="{ns:Loc Btn_UkloniKnjigu}" Padding="10,3"
                                 Click="UkloniKnjigu_Click"/>
                     </StackPanel>
 
@@ -140,10 +141,10 @@
                               CanUserAddRows="False"
                               HeadersVisibility="Column">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="*"/>
-                            <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="1.5*"/>
-                            <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" Width="*"/>
-                            <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc Kol_ISBN}" Binding="{Binding ISBN}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc Kol_Naziv}" Binding="{Binding Naziv}" Width="1.5*"/>
+                            <DataGridTextColumn Header="{ns:Loc Kol_GodinaIzdanja}" Binding="{Binding GodinaIzdanja}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc Kol_Zanr}" Binding="{Binding Zanr}" Width="*"/>
                         </DataGrid.Columns>
                     </DataGrid>
 

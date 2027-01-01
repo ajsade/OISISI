@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using static WpfClient.Localization.TranslationSource;
+using System.Windows;
 
 namespace WpfClient.Views
 {
@@ -8,14 +9,13 @@ namespace WpfClient.Views
     {
         // naslov i poruka imaju podrazumijevani tekst za kupovinu; isti dijalog se koristi
         // i za potvrdu uklanjanja knjige sa autora (spec 8.23), pa se tekst moze zadati
-        public PonistiKupovinuDijalog(
-            string naslov = "Poništi kupovinu",
-            string poruka = "Da li ste sigurni da želite da poništite kupovinu?")
+        public PonistiKupovinuDijalog(string? naslov = null, string? poruka = null)
         {
             InitializeComponent();
 
-            Title = naslov;
-            PorukaTextBlock.Text = poruka;
+            // null znaci "podrazumijevani tekst" (za ponistavanje kupovine), na trenutnom jeziku
+            Title = naslov ?? T("Naslov_PonistiKupovinu");
+            PorukaTextBlock.Text = poruka ?? T("Msg_PonistiKupovinu");
         }
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)

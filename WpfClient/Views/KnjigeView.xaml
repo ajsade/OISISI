@@ -1,6 +1,7 @@
 ﻿<UserControl x:Class="WpfClient.Views.KnjigeView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ns="clr-namespace:WpfClient.Localization"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
@@ -16,15 +17,15 @@
           CanUserAddRows="False">
 
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ISBN"
+                <DataGridTextColumn Header="{ns:Loc Kol_ISBN}"
                             Binding="{Binding ISBN}" Width="*"/>
-                <DataGridTextColumn Header="Naziv"
+                <DataGridTextColumn Header="{ns:Loc Kol_Naziv}"
                             Binding="{Binding Naziv}" Width="*"/>
-                <DataGridTextColumn Header="Cena"
+                <DataGridTextColumn Header="{ns:Loc Kol_Cena}"
                             Binding="{Binding Cena, StringFormat=F2}" Width="*"/>
-                <DataGridTextColumn Header="Godina izdanja"
+                <DataGridTextColumn Header="{ns:Loc Kol_GodinaIzdanja}"
                             Binding="{Binding GodinaIzdanja}" Width="*"/>
-                <DataGridTextColumn Header="Žanr"
+                <DataGridTextColumn Header="{ns:Loc Kol_Zanr}"
                             Binding="{Binding Zanr}" Width="*"/>
             </DataGrid.Columns>
 

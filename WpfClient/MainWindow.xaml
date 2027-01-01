@@ -1,12 +1,13 @@
 ﻿<Window x:Class="WpfClient.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ns="clr-namespace:WpfClient.Localization"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfClient"
         xmlns:views="clr-namespace:WpfClient.Views"
         mc:Ignorable="d"
-        Title="Sajam knjiga"
+        Title="{ns:Loc AppNaziv}"
         WindowStartupLocation="CenterScreen" d:DesignHeight="476.173" d:DesignWidth="406.888">
 
     <Window.CommandBindings>
@@ -23,6 +24,8 @@
         <CommandBinding Command="{x:Static local:Komande.Pretrazi}" Executed="Pretrazi_Executed" />
         <CommandBinding Command="{x:Static local:Komande.PosetiociAutora}" Executed="PosetiociAutora_Executed" />
         <CommandBinding Command="{x:Static local:Komande.PoredjenjePosetilaca}" Executed="PoredjenjePosetilaca_Executed" />
+        <CommandBinding Command="{x:Static local:Komande.Srpski}" Executed="Srpski_Executed" />
+        <CommandBinding Command="{x:Static local:Komande.Engleski}" Executed="Engleski_Executed" />
     </Window.CommandBindings>
 
     <!-- F1 je u Windowsu vec zauzet (Windows pomoc), pa ga izricito vezemo za About -->
@@ -34,77 +37,83 @@
 
         <!-- Menu bar (#menu_bar) -->
         <Menu DockPanel.Dock="Top">
-            <MenuItem Header="_File">
-                <MenuItem Header="_New" Command="{x:Static local:Komande.Novi}">
+            <MenuItem Header="{ns:Loc Menu_Datoteka}">
+                <MenuItem Header="{ns:Loc Menu_Novo}" Command="{x:Static local:Komande.Novi}">
                     <MenuItem.Icon>
                         <TextBlock Text="&#xE710;" FontFamily="Segoe MDL2 Assets" />
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="_Save" Command="{x:Static local:Komande.Sacuvaj}">
+                <MenuItem Header="{ns:Loc Menu_Sacuvaj}" Command="{x:Static local:Komande.Sacuvaj}">
                     <MenuItem.Icon>
                         <TextBlock Text="&#xE74E;" FontFamily="Segoe MDL2 Assets" />
                     </MenuItem.Icon>
                 </MenuItem>
                 <Separator />
-                <MenuItem Header="_Open">
+                <MenuItem Header="{ns:Loc Menu_Otvori}">
                     <MenuItem.Icon>
                         <TextBlock Text="&#xE8E5;" FontFamily="Segoe MDL2 Assets" />
                     </MenuItem.Icon>
-                    <MenuItem Header="_Posetioci" Command="{x:Static local:Komande.OtvoriPosetioce}">
+                    <MenuItem Header="{ns:Loc Menu_Posetioci}" Command="{x:Static local:Komande.OtvoriPosetioce}">
                         <MenuItem.Icon>
                             <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets" />
                         </MenuItem.Icon>
                     </MenuItem>
-                    <MenuItem Header="_Knjige" Command="{x:Static local:Komande.OtvoriKnjige}">
+                    <MenuItem Header="{ns:Loc Menu_Knjige}" Command="{x:Static local:Komande.OtvoriKnjige}">
                         <MenuItem.Icon>
                             <TextBlock Text="&#xE8F1;" FontFamily="Segoe MDL2 Assets" />
                         </MenuItem.Icon>
                     </MenuItem>
-                    <MenuItem Header="_Autori" Command="{x:Static local:Komande.OtvoriAutore}">
+                    <MenuItem Header="{ns:Loc Menu_Autori}" Command="{x:Static local:Komande.OtvoriAutore}">
                         <MenuItem.Icon>
                             <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" />
                         </MenuItem.Icon>
                     </MenuItem>
-                    <MenuItem Header="_Izdavaci" Command="{x:Static local:Komande.OtvoriIzdavace}">
+                    <MenuItem Header="{ns:Loc Menu_Izdavaci}" Command="{x:Static local:Komande.OtvoriIzdavace}">
                         <MenuItem.Icon>
                             <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" />
                         </MenuItem.Icon>
                     </MenuItem>
                 </MenuItem>
                 <Separator />
-                <MenuItem Header="_Close" Command="{x:Static local:Komande.Zatvori}">
+                <MenuItem Header="{ns:Loc Menu_Zatvori}" Command="{x:Static local:Komande.Zatvori}">
                     <MenuItem.Icon>
                         <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" />
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
 
-            <MenuItem Header="_Edit">
-                <MenuItem Header="_Edit" Command="{x:Static local:Komande.Izmijeni}">
+            <MenuItem Header="{ns:Loc Menu_Izmjena}">
+                <MenuItem Header="{ns:Loc Menu_Izmijeni}" Command="{x:Static local:Komande.Izmijeni}">
                     <MenuItem.Icon>
                         <TextBlock Text="&#xE70F;" FontFamily="Segoe MDL2 Assets" />
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="_Delete" Command="{x:Static local:Komande.Obrisi}">
+                <MenuItem Header="{ns:Loc Menu_Obrisi}" Command="{x:Static local:Komande.Obrisi}">
                     <MenuItem.Icon>
                         <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" />
                     </MenuItem.Icon>
                 </MenuItem>
                 <Separator />
-                <MenuItem Header="Posetioci _autora" Command="{x:Static local:Komande.PosetiociAutora}">
+                <MenuItem Header="{ns:Loc Menu_PosetiociAutora}" Command="{x:Static local:Komande.PosetiociAutora}">
                     <MenuItem.Icon>
                         <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets" />
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="_Poređenje posetilaca po knjigama" Command="{x:Static local:Komande.PoredjenjePosetilaca}">
+                <MenuItem Header="{ns:Loc Menu_Poredjenje}" Command="{x:Static local:Komande.PoredjenjePosetilaca}">
                     <MenuItem.Icon>
                         <TextBlock Text="&#xE8F1;" FontFamily="Segoe MDL2 Assets" />
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
 
-            <MenuItem Header="_Help">
-                <MenuItem Header="_About" Command="{x:Static local:Komande.ODijalogu}">
+            <!-- Jezik (spec 8.32): promjena jezika u bilo kom trenutku, bez restarta -->
+            <MenuItem Header="{ns:Loc Menu_Jezik}">
+                <MenuItem Header="{ns:Loc Menu_Srpski}" Command="{x:Static local:Komande.Srpski}" />
+                <MenuItem Header="{ns:Loc Menu_Engleski}" Command="{x:Static local:Komande.Engleski}" />
+            </MenuItem>
+
+            <MenuItem Header="{ns:Loc Menu_Pomoc}">
+                <MenuItem Header="{ns:Loc Menu_ONama}" Command="{x:Static local:Komande.ODijalogu}">
                     <MenuItem.Icon>
                         <TextBlock Text="&#xE897;" FontFamily="Segoe MDL2 Assets" />
                     </MenuItem.Icon>
@@ -117,17 +126,17 @@
             <ToolBar x:Name="GlavniToolBar">
 
                 <Button Command="{x:Static local:Komande.Novi}"
-                ToolTip="Dodaj novi entitet">
+                ToolTip="{ns:Loc Tip_Novi}">
                     <TextBlock Text="&#xE710;" FontFamily="Segoe MDL2 Assets"/>
                 </Button>
 
                 <Button Command="{x:Static local:Komande.Izmijeni}"
-                ToolTip="Izmeni izabrani entitet">
+                ToolTip="{ns:Loc Tip_Izmijeni}">
                     <TextBlock Text="&#xE70F;" FontFamily="Segoe MDL2 Assets"/>
                 </Button>
 
                 <Button Command="{x:Static local:Komande.Obrisi}"
-                ToolTip="Obriši izabrani entitet">
+                ToolTip="{ns:Loc Tip_Obrisi}">
                     <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets"/>
                 </Button>
 
@@ -135,7 +144,7 @@
 
                 <TextBox x:Name="PretragaTextBox"
                  Width="180"
-                 ToolTip="Unesite kriterijum pretrage">
+                 ToolTip="{ns:Loc Tip_Pretraga}">
                     <!-- Enter u polju pokrece pretragu -->
                     <TextBox.InputBindings>
                         <KeyBinding Key="Enter" Command="{x:Static local:Komande.Pretrazi}"/>
@@ -144,7 +153,7 @@
 
                 <Button x:Name="PretraziButton"
                 Command="{x:Static local:Komande.Pretrazi}"
-                ToolTip="Pretraži (Ctrl+F)">
+                ToolTip="{ns:Loc Tip_Pretrazi}">
                     <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets"/>
                 </Button>
 
@@ -162,23 +171,24 @@
             </StatusBarItem>
             <Separator />
             <StatusBarItem>
-                <TextBlock Text="Sajam knjiga" />
+                <TextBlock Text="{ns:Loc AppNaziv}" />
             </StatusBarItem>
             <Separator />
             <StatusBarItem>
-                <TextBlock x:Name="TabTextBlock" />
+                <TextBlock x:Name="TabTextBlock"
+                           Text="{Binding ElementName=GlavniTabControl, Path=SelectedItem.Header}" />
             </StatusBarItem>
         </StatusBar>
 
         <!-- Centralni panel sa tabovima (#glavni_prozor) -->
-        <TabControl x:Name="GlavniTabControl" SelectionChanged="GlavniTabControl_SelectionChanged">
-            <TabItem x:Name="PosetiociTab" Header="Posetioci">
+        <TabControl x:Name="GlavniTabControl">
+            <TabItem x:Name="PosetiociTab" Header="{ns:Loc Tab_Posetioci}">
                 <views:PosetiociView x:Name="PosetiociPanel"/>
             </TabItem>
-            <TabItem x:Name="AutoriTab" Header="Autori">
+            <TabItem x:Name="AutoriTab" Header="{ns:Loc Tab_Autori}">
                 <views:AutoriView x:Name="AutoriPanel"/>
             </TabItem>
-            <TabItem x:Name="KnjigeTab" Header="Knjige">
+            <TabItem x:Name="KnjigeTab" Header="{ns:Loc Tab_Knjige}">
                 <views:KnjigeView x:Name="KnjigePanel"/>
             </TabItem>
         </TabControl>

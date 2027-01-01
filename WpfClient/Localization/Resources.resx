@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="AppNaziv" xml:space="preserve"><value>Sajam knjiga</value></data>
+	<data name="Menu_Datoteka" xml:space="preserve"><value>_Datoteka</value></data>
+	<data name="Menu_Novo" xml:space="preserve"><value>_Novo</value></data>
+	<data name="Menu_Sacuvaj" xml:space="preserve"><value>_Sačuvaj</value></data>
+	<data name="Menu_Otvori" xml:space="preserve"><value>_Otvori</value></data>
+	<data name="Menu_Posetioci" xml:space="preserve"><value>_Posetioci</value></data>
+	<data name="Menu_Knjige" xml:space="preserve"><value>_Knjige</value></data>
+	<data name="Menu_Autori" xml:space="preserve"><value>_Autori</value></data>
+	<data name="Menu_Izdavaci" xml:space="preserve"><value>_Izdavači</value></data>
+	<data name="Menu_Zatvori" xml:space="preserve"><value>_Zatvori</value></data>
+	<data name="Menu_Izmjena" xml:space="preserve"><value>_Izmjena</value></data>
+	<data name="Menu_Izmijeni" xml:space="preserve"><value>_Izmijeni</value></data>
+	<data name="Menu_Obrisi" xml:space="preserve"><value>_Obriši</value></data>
+	<data name="Menu_PosetiociAutora" xml:space="preserve"><value>Posetioci _autora</value></data>
+	<data name="Menu_Poredjenje" xml:space="preserve"><value>_Poređenje posetilaca po knjigama</value></data>
+	<data name="Menu_Jezik" xml:space="preserve"><value>_Jezik</value></data>
+	<data name="Menu_Srpski" xml:space="preserve"><value>_Srpski</value></data>
+	<data name="Menu_Engleski" xml:space="preserve"><value>_Engleski</value></data>
+	<data name="Menu_Pomoc" xml:space="preserve"><value>_Pomoć</value></data>
+	<data name="Menu_ONama" xml:space="preserve"><value>_O aplikaciji</value></data>
+	<data name="Tip_Novi" xml:space="preserve"><value>Dodaj novi entitet</value></data>
+	<data name="Tip_Izmijeni" xml:space="preserve"><value>Izmijeni izabrani entitet</value></data>
+	<data name="Tip_Obrisi" xml:space="preserve"><value>Obriši izabrani entitet</value></data>
+	<data name="Tip_Pretraga" xml:space="preserve"><value>Unesite kriterijum pretrage</value></data>
+	<data name="Tip_Pretrazi" xml:space="preserve"><value>Pretraži (Ctrl+F)</value></data>
+	<data name="Tip_PretragaPosetilaca" xml:space="preserve"><value>Prezime, ili Prezime,Ime, ili Broj karte,Ime,Prezime</value></data>
+	<data name="Tab_Posetioci" xml:space="preserve"><value>Posetioci</value></data>
+	<data name="Tab_Autori" xml:space="preserve"><value>Autori</value></data>
+	<data name="Tab_Knjige" xml:space="preserve"><value>Knjige</value></data>
+	<data name="Tab_Informacije" xml:space="preserve"><value>Informacije</value></data>
+	<data name="Tab_Kupljene" xml:space="preserve"><value>Kupljene</value></data>
+	<data name="Tab_Zelje" xml:space="preserve"><value>Želje</value></data>
+	<data name="Tab_ObjeNaListi" xml:space="preserve"><value>Obje knjige na listi želja</value></data>
+	<data name="Tab_KupiliPrvu" xml:space="preserve"><value>Kupili prvu, a nisu drugu</value></data>
+	<data name="Kol_BrojKarte" xml:space="preserve"><value>Broj članske karte</value></data>
+	<data name="Kol_Ime" xml:space="preserve"><value>Ime</value></data>
+	<data name="Kol_Prezime" xml:space="preserve"><value>Prezime</value></data>
+	<data name="Kol_Adresa" xml:space="preserve"><value>Adresa</value></data>
+	<data name="Kol_GodinaClanstva" xml:space="preserve"><value>Godina članstva</value></data>
+	<data name="Kol_Status" xml:space="preserve"><value>Status</value></data>
+	<data name="Kol_ProsecnaOcena" xml:space="preserve"><value>Prosečna ocena</value></data>
+	<data name="Kol_BrojLicneKarte" xml:space="preserve"><value>Broj lične karte</value></data>
+	<data name="Kol_DatumRodjenja" xml:space="preserve"><value>Datum rođenja</value></data>
+	<data name="Kol_Email" xml:space="preserve"><value>E-mail</value></data>
+	<data name="Kol_ISBN" xml:space="preserve"><value>ISBN</value></data>
+	<data name="Kol_Naziv" xml:space="preserve"><value>Naziv</value></data>
+	<data name="Kol_Cena" xml:space="preserve"><value>Cena</value></data>
+	<data name="Kol_GodinaIzdanja" xml:space="preserve"><value>Godina izdanja</value></data>
+	<data name="Kol_Zanr" xml:space="preserve"><value>Žanr</value></data>
+	<data name="Kol_Datum" xml:space="preserve"><value>Datum</value></data>
+	<data name="Kol_Ocena" xml:space="preserve"><value>Ocena</value></data>
+	<data name="Kol_Autor" xml:space="preserve"><value>Autor</value></data>
+	<data name="Kol_Izdavac" xml:space="preserve"><value>Izdavač</value></data>
+	<data name="Kol_Sifra" xml:space="preserve"><value>Šifra</value></data>
+	<data name="Kol_Sef" xml:space="preserve"><value>Šef</value></data>
+	<data name="Kol_GodineIskustva" xml:space="preserve"><value>Godine iskustva</value></data>
+	<data name="Lbl_Ime" xml:space="preserve"><value>Ime:</value></data>
+	<data name="Lbl_Prezime" xml:space="preserve"><value>Prezime:</value></data>
+	<data name="Lbl_DatumRodjenja" xml:space="preserve"><value>Datum rođenja:</value></data>
+	<data name="Lbl_Ulica" xml:space="preserve"><value>Ulica:</value></data>
+	<data name="Lbl_Broj" xml:space="preserve"><value>Broj:</value></data>
+	<data name="Lbl_Grad" xml:space="preserve"><value>Grad:</value></data>
+	<data name="Lbl_Drzava" xml:space="preserve"><value>Država:</value></data>
+	<data name="Lbl_Telefon" xml:space="preserve"><value>Telefon:</value></data>
+	<data name="Lbl_Email" xml:space="preserve"><value>E-mail:</value></data>
+	<data name="Lbl_BrojLicneKarte" xml:space="preserve"><value>Broj lične karte:</value></data>
+	<data name="Lbl_GodineIskustva" xml:space="preserve"><value>Godine iskustva:</value></data>
+	<data name="Lbl_BrojKarte" xml:space="preserve"><value>Broj članske karte:</value></data>
+	<data name="Lbl_GodinaClanstva" xml:space="preserve"><value>Godina članstva:</value></data>
+	<data name="Lbl_Status" xml:space="preserve"><value>Status:</value></data>
+	<data name="Lbl_ISBN" xml:space="preserve"><value>ISBN:</value></data>
+	<data name="Lbl_Naziv" xml:space="preserve"><value>Naziv:</value></data>
+	<data name="Lbl_Zanr" xml:space="preserve"><value>Žanr:</value></data>
+	<data name="Lbl_Cena" xml:space="preserve"><value>Cena:</value></data>
+	<data name="Lbl_GodinaIzdanja" xml:space="preserve"><value>Godina izdanja:</value></data>
+	<data name="Lbl_BrojStrana" xml:space="preserve"><value>Broj strana:</value></data>
+	<data name="Lbl_Izdavac" xml:space="preserve"><value>Izdavač:</value></data>
+	<data name="Lbl_Autori" xml:space="preserve"><value>Autori:</value></data>
+	<data name="Lbl_PrvaKnjiga" xml:space="preserve"><value>Prva knjiga:</value></data>
+	<data name="Lbl_DrugaKnjiga" xml:space="preserve"><value>Druga knjiga:</value></data>
+	<data name="Lbl_AutoriIzdavaca" xml:space="preserve"><value>Autori izabranog izdavača:</value></data>
+	<data name="Btn_Odustani" xml:space="preserve"><value>_Odustani</value></data>
+	<data name="Btn_Potvrdi" xml:space="preserve"><value>_Potvrdi</value></data>
+	<data name="Btn_Dodaj" xml:space="preserve"><value>_Dodaj</value></data>
+	<data name="Btn_PonistiKupovinu" xml:space="preserve"><value>Poništi _kupovinu</value></data>
+	<data name="Btn_DodajKnjigu" xml:space="preserve"><value>Dodaj knjigu</value></data>
+	<data name="Btn_UkloniKnjigu" xml:space="preserve"><value>Ukloni knjigu</value></data>
+	<data name="Btn_DodajZelju" xml:space="preserve"><value>Dodaj</value></data>
+	<data name="Btn_ObrisiZelju" xml:space="preserve"><value>Obriši</value></data>
+	<data name="Btn_Kupovina" xml:space="preserve"><value>Kupovina</value></data>
+	<data name="Btn_Prikazi" xml:space="preserve"><value>Prikaži</value></data>
+	<data name="Btn_Pretrazi" xml:space="preserve"><value>Pretraži</value></data>
+	<data name="Btn_PostaviSefa" xml:space="preserve"><value>Postavi za šefa izdavača</value></data>
+	<data name="Btn_Prethodna" xml:space="preserve"><value>Prethodna</value></data>
+	<data name="Btn_Sljedeca" xml:space="preserve"><value>Sljedeća</value></data>
+	<data name="Naslov_DodavanjeAutora" xml:space="preserve"><value>Dodavanje autora</value></data>
+	<data name="Naslov_IzmenaAutora" xml:space="preserve"><value>Izmena autora</value></data>
+	<data name="Naslov_DodavanjeKnjige" xml:space="preserve"><value>Dodavanje knjige</value></data>
+	<data name="Naslov_IzmjenaKnjige" xml:space="preserve"><value>Izmjena knjige</value></data>
+	<data name="Naslov_DodavanjePosetioca" xml:space="preserve"><value>Dodavanje posetioca</value></data>
+	<data name="Naslov_IzmjenaPosetioca" xml:space="preserve"><value>Izmjena posetioca</value></data>
+	<data name="Naslov_PonistiKupovinu" xml:space="preserve"><value>Poništi kupovinu</value></data>
+	<data name="Naslov_UklanjanjeKnjige" xml:space="preserve"><value>Uklanjanje knjige</value></data>
+	<data name="Naslov_PosetiociAutora" xml:space="preserve"><value>Posetioci autora</value></data>
+	<data name="Naslov_Poredjenje" xml:space="preserve"><value>Poređenje posetilaca po knjigama</value></data>
+	<data name="Naslov_Izdavaci" xml:space="preserve"><value>Izdavači</value></data>
+	<data name="Naslov_PostavljanjeSefa" xml:space="preserve"><value>Postavljanje šefa</value></data>
+	<data name="Naslov_Greska" xml:space="preserve"><value>Greška</value></data>
+	<data name="Naslov_Sacuvano" xml:space="preserve"><value>Čuvanje</value></data>
+	<data name="Naslov_ONama" xml:space="preserve"><value>O aplikaciji</value></data>
+	<data name="Naslov_BrisanjePosetioca" xml:space="preserve"><value>Brisanje posetioca</value></data>
+	<data name="Naslov_BrisanjeAutora" xml:space="preserve"><value>Brisanje autora</value></data>
+	<data name="Naslov_BrisanjeKnjige" xml:space="preserve"><value>Brisanje knjige</value></data>
+	<data name="Naslov_UkloniKnjigu" xml:space="preserve"><value>Ukloni knjigu</value></data>
+	<data name="Msg_Sacuvano" xml:space="preserve"><value>Podaci su sačuvani.</value></data>
+	<data name="Msg_IzaberiAutoraIzmena" xml:space="preserve"><value>Izaberite autora za izmjenu.</value></data>
+	<data name="Msg_IzaberiPosetiocaIzmena" xml:space="preserve"><value>Izaberite posetioca za izmjenu.</value></data>
+	<data name="Msg_IzaberiKnjiguIzmena" xml:space="preserve"><value>Izaberite knjigu za izmjenu.</value></data>
+	<data name="Msg_IzaberiPosetiocaBrisanje" xml:space="preserve"><value>Izaberite posetioca za brisanje.</value></data>
+	<data name="Msg_IzaberiAutoraBrisanje" xml:space="preserve"><value>Izaberite autora za brisanje.</value></data>
+	<data name="Msg_IzaberiKnjiguBrisanje" xml:space="preserve"><value>Izaberite knjigu za brisanje.</value></data>
+	<data name="Msg_ObrisiPosetioca" xml:space="preserve"><value>Da li ste sigurni da želite da obrišete posetioca {0} {1}?</value></data>
+	<data name="Msg_ObrisiAutora" xml:space="preserve"><value>Da li ste sigurni da želite da obrišete autora {0} {1}?</value></data>
+	<data name="Msg_ObrisiKnjigu" xml:space="preserve"><value>Da li ste sigurni da želite da obrišete knjigu {0}?</value></data>
+	<data name="Msg_PosetilacImaKupovine" xml:space="preserve"><value>Posetilac se ne može obrisati jer ima kupovine.</value></data>
+	<data name="Msg_AutorNijeObrisan" xml:space="preserve"><value>Autor nije pronađen ili je povezan sa knjigama ili izdavačem.</value></data>
+	<data name="Msg_KnjigaNijeObrisana" xml:space="preserve"><value>Knjiga nije pronađena ili je povezana sa kupovinama ili listama želja.</value></data>
+	<data name="Msg_IzaberiAutoraUTabu" xml:space="preserve"><value>Izaberite autora u tabu Autori.</value></data>
+	<data name="Msg_NemaKnjigaAutor" xml:space="preserve"><value>Nema knjiga koje se mogu dodati autoru.</value></data>
+	<data name="Msg_IzaberiKnjiguUkloni" xml:space="preserve"><value>Izaberite knjigu koju želite da uklonite.</value></data>
+	<data name="Msg_UkloniKnjigu" xml:space="preserve"><value>Da li ste sigurni da želite da uklonite knjigu?</value></data>
+	<data name="Msg_NemaKnjigaZelje" xml:space="preserve"><value>Nema knjiga koje se mogu dodati na listu želja.</value></data>
+	<data name="Msg_IzaberiKupovinu" xml:space="preserve"><value>Izaberite knjigu čiju kupovinu želite da poništite.</value></data>
+	<data name="Msg_PonistiKupovinu" xml:space="preserve"><value>Da li ste sigurni da želite da poništite kupovinu?</value></data>
+	<data name="Msg_IzaberiIzdavaca" xml:space="preserve"><value>Izaberite izdavača.</value></data>
+	<data name="Msg_IzaberiAutoraSef" xml:space="preserve"><value>Izaberite autora kojeg želite da postavite za šefa.</value></data>
+	<data name="Msg_IzaberiDveKnjige" xml:space="preserve"><value>Izaberite prvu i drugu knjigu.</value></data>
+	<data name="Msg_RazliciteKnjige" xml:space="preserve"><value>Izaberite dvije različite knjige.</value></data>
+	<data name="Msg_PrvoPrikazi" xml:space="preserve"><value>Prvo izaberite knjige i kliknite Prikaži.</value></data>
+	<data name="Txt_Strana" xml:space="preserve"><value>Strana {0} / {1}</value></data>
+	<data name="Txt_ProsecnaOcena" xml:space="preserve"><value>Prosečna ocena: {0}</value></data>
+	<data name="Txt_Potroseno" xml:space="preserve"><value>Potrošeno: {0} RSD</value></data>
+	<data name="Txt_PosetiociAutora" xml:space="preserve"><value>Posetioci autora: {0} {1}</value></data>
+	<data name="About_Verzija" xml:space="preserve"><value>Verzija 1.0</value></data>
+	<data name="About_Opis" xml:space="preserve"><value>Aplikacija za administraciju sajma knjiga: evidencija posetilaca, autora, knjiga i izdavaca.</value></data>
+	<data name="About_Autori" xml:space="preserve"><value>Autori:</value></data>
+	<data name="About_Vanja" xml:space="preserve"><value>Studentkinja treće godine Fakulteta tehničkih nauka u Novom Sadu, na smjeru Računarstvo i automatika.</value></data>
+	<data name="About_Ajsa" xml:space="preserve"><value>Studentkinja Fakulteta tehničkih nauka u Novom Sadu, na smjeru Računarstvo i automatika.</value></data>
+	<data name="Val_Obavezno" xml:space="preserve"><value>Polje je obavezno.</value></data>
+	<data name="Val_Znakovi" xml:space="preserve"><value>Unos sadrzi nedozvoljene znakove.</value></data>
+	<data name="Val_Email" xml:space="preserve"><value>E-mail adresa nije ispravna.</value></data>
+	<data name="Val_DatumObavezan" xml:space="preserve"><value>Datum rodjenja je obavezan.</value></data>
+	<data name="Val_DatumBuducnost" xml:space="preserve"><value>Datum ne moze biti u buducnosti.</value></data>
+	<data name="Val_Nenegativan" xml:space="preserve"><value>Unesite nenegativan ceo broj.</value></data>
+	<data name="Val_Cena" xml:space="preserve"><value>Unesite cenu (broj, nije negativan).</value></data>
+	<data name="Val_CijeliVeciOdNule" xml:space="preserve"><value>Unesite ceo broj veci od nule.</value></data>
+	<data name="Val_Izdavac" xml:space="preserve"><value>Izaberite izdavaca.</value></data>
+	<data name="Val_Autor" xml:space="preserve"><value>Izaberite bar jednog autora.</value></data>
+</root>

@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿using static WpfClient.Localization.TranslationSource;
+using System.ComponentModel;
 using System.Globalization;
 using Core.Models;
 
@@ -194,11 +195,11 @@ namespace WpfClient.DTO
         private string ProveriTekst(string vrednost)
         {
             if (string.IsNullOrWhiteSpace(vrednost))
-                return "Polje je obavezno.";
+                return T("Val_Obavezno");
 
             if (vrednost.Contains('|') || vrednost.Contains(';')
                 || vrednost.Contains('\n') || vrednost.Contains('\r'))
-                return "Unos sadrzi nedozvoljene znakove.";
+                return T("Val_Znakovi");
 
             return string.Empty;
         }
@@ -221,27 +222,27 @@ namespace WpfClient.DTO
                     case "CenaTekst":
                         decimal? cena = ProcitajCenu(CenaTekst);
                         if (cena == null || cena < 0)
-                            return "Unesite cenu (broj, nije negativan).";
+                            return T("Val_Cena");
                         break;
 
                     case "GodinaIzdanjaTekst":
                         if (!int.TryParse(GodinaIzdanjaTekst, out int godina) || godina <= 0)
-                            return "Unesite ceo broj veci od nule.";
+                            return T("Val_CijeliVeciOdNule");
                         break;
 
                     case "BrojStranaTekst":
                         if (!int.TryParse(BrojStranaTekst, out int strane) || strane <= 0)
-                            return "Unesite ceo broj veci od nule.";
+                            return T("Val_CijeliVeciOdNule");
                         break;
 
                     case "IzdavacId":
                         if (!IzdavacId.HasValue)
-                            return "Izaberite izdavaca.";
+                            return T("Val_Izdavac");
                         break;
 
                     case "AutorIds":
                         if (AutorIds.Count == 0)
-                            return "Izaberite bar jednog autora.";
+                            return T("Val_Autor");
                         break;
                 }
 

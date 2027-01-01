@@ -57,6 +57,15 @@ namespace WpfClient
             "Poređenje posetilaca", "PoredjenjePosetilaca", typeof(Komande),
             new InputGestureCollection { new KeyGesture(Key.K, ModifierKeys.Control) });
 
+        // Promjena jezika (spec 8.32): Ctrl+Shift+S srpski, Ctrl+Shift+E engleski
+        public static readonly RoutedUICommand Srpski = new RoutedUICommand(
+            "Srpski", "Srpski", typeof(Komande),
+            new InputGestureCollection { new KeyGesture(Key.S, ModifierKeys.Control | ModifierKeys.Shift) });
+
+        public static readonly RoutedUICommand Engleski = new RoutedUICommand(
+            "English", "Engleski", typeof(Komande),
+            new InputGestureCollection { new KeyGesture(Key.E, ModifierKeys.Control | ModifierKeys.Shift) });
+
         public static readonly RoutedUICommand ODijalogu = new RoutedUICommand(
             "About", "ODijalogu", typeof(Komande),
             new InputGestureCollection { new KeyGesture(Key.F1) });
