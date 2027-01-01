@@ -81,6 +81,13 @@ namespace WpfClient.Controllers
         {
             return _service.PrikaziStranicu(upit, kolona, rastuce, strana, velicinaStrane);
         }
+
+        // Posetioci koji na listi zelja imaju knjige izabranog autora (spec 8.27)
+        public List<Posetilac> PosetiociSaKnjigamaAutora(int autorId, string? upit)
+        {
+            return _service.PosetiociSaKnjigamaAutora(autorId, upit);
+        }
+
         public bool Delete(int id)
         {
             return _service.Delete(id);

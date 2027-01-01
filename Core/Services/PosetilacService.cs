@@ -157,8 +157,12 @@ namespace Core.Services
         // Pretraga ne pravi razliku izmedju velikih i malih slova. Prazan upit vraca sve posetioce.
         public List<Posetilac> Pretrazi(string? upit)
         {
-            List<Posetilac> svi = _dao.GetAll();
+            return Pretrazi(_dao.GetAll(), upit);
+        }
 
+        // ista pravila pretrage, ali nad zadatom listom posetilaca (npr. nad rezultatom neke druge pretrage)
+        public List<Posetilac> Pretrazi(List<Posetilac> svi, string? upit)
+        {
             if (string.IsNullOrWhiteSpace(upit))
                 return svi;
 
@@ -243,6 +247,19 @@ namespace Core.Services
                 ? lista.OrderBy(kljuc, poredjenje)
                 : lista.OrderByDescending(kljuc, poredjenje)).ToList();
         }
+
+        // Posetioci koji na listi zelja imaju bar jednu knjigu izabranog autora (spec 8.27).
+        // Svaki posetilac se pojavljuje samo jednom, bez obzira na broj knjiga tog autora.
+        // upit je tekstualna pretraga medju tim posetiocima (isto pravilo kao i inace).
+        public List<Posetilac> PosetiociSaKnjigamaAutora(int autorId, string? upit)
+        {
+            List<Posetilac> posetioci = _dao.GetAll()
+                .Where(p => p.ListaZelja.Any(k => k.Autori.Any(a => a.Id == autorId)))
+                .ToList();
+
+            return Pretrazi(posetioci, upit);
+        }
+
         public bool Delete(int id)
         {
             Posetilac? posetilac = _dao.GetById(id);

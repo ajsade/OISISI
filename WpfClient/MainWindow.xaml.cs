@@ -145,7 +145,6 @@ namespace WpfClient
         // File -> Open -> Izdavaci (Ctrl+4): otvara poseban prozor za izdavace.
         private void OtvoriIzdavace_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            // novi prozor, a unutar njega prikaz izdavaca (za sada prazan okvir)
             // novi prozor, a unutar njega prikaz izdavaca i autora izabranog izdavaca (spec 8.26)
             IzdavaciView pregled = new IzdavaciView();
             pregled.PostaviKontroler(_izdavacController);
@@ -337,24 +336,51 @@ namespace WpfClient
             // pretraga autora i knjiga se dodaje ovdje, kao nova grana (else if)
         }
 
+        // Edit -> Posetioci autora (Ctrl+P): prozor sa posetiocima koji na listi zelja imaju knjige izabranog autora (spec 8.27)
+        private void PosetiociAutora_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (GlavniTabControl.SelectedItem != AutoriTab || AutoriPanel.IzabraniAutor == null)
+            {
+                MessageBox.Show("Izaberite autora u tabu Autori.", "Posetioci autora",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            var autor = _autorController.GetById(AutoriPanel.IzabraniAutor.Id);
+
+            if (autor == null)
+                return;
+
+            PosetiociAutoraProzor prozor = new PosetiociAutoraProzor(_posetilacController, autor);
+            prozor.Owner = this;   // centriran u odnosu na glavni prozor
+            prozor.Show();
+        }
+
+        // ---------- Help ----------
+
         // ---------- Help ----------
 
         // Help -> About (F1): verzija, kratak opis aplikacije i biografije autora.
         private void ODijalogu_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            // \n je novi red, a \n\n je prazan red izmedju pasusa
-            string tekst =
-                "Sajam knjiga\n" +
-                "Verzija 1.0\n\n" +
-                "Aplikacija za administraciju sajma knjiga: evidencija posetilaca, " +
-                "autora, knjiga i izdavaca.\n\n" +
-                "Autori:\n\n" +
-                "Vanja Samardžić\n" +
-                "Studentkinja treće godine Fakulteta tehničkih nauka u Novom Sadu, na smjeru Računarstvo i automatika.\n\n" +
-                "Ajsa Demirović\n" +
-                "Studentkinja Fakulteta tehničkih nauka u Novom Sadu, na smjeru Računarstvo i automatika.";
+            // svaki element niza je jedan red teksta, a "" je prazan red izmedju pasusa
+            string[] redovi =
+            {
+                "Sajam knjiga",
+                "Verzija 1.0",
+                "",
+                "Aplikacija za administraciju sajma knjiga: evidencija posetilaca, autora, knjiga i izdavaca.",
+                "",
+                "Autori:",
+                "",
+                "Vanja Samardžić",
+                "Studentkinja treće godine Fakulteta tehničkih nauka u Novom Sadu, na smjeru Računarstvo i automatika.",
+                "",
+                "Ajsa Demirović",
+                "Studentkinja Fakulteta tehničkih nauka u Novom Sadu, na smjeru Računarstvo i automatika."
+            };
 
-            MessageBox.Show(tekst, "About",
+            MessageBox.Show(string.Join(Environment.NewLine, redovi), "About",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
