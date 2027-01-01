@@ -52,6 +52,11 @@ namespace WpfClient
             "Posetioci autora", "PosetiociAutora", typeof(Komande),
             new InputGestureCollection { new KeyGesture(Key.P, ModifierKeys.Control) });
 
+        // Poredjenje posetilaca po dvije knjige (spec 8.29): Ctrl+K
+        public static readonly RoutedUICommand PoredjenjePosetilaca = new RoutedUICommand(
+            "Poređenje posetilaca", "PoredjenjePosetilaca", typeof(Komande),
+            new InputGestureCollection { new KeyGesture(Key.K, ModifierKeys.Control) });
+
         public static readonly RoutedUICommand ODijalogu = new RoutedUICommand(
             "About", "ODijalogu", typeof(Komande),
             new InputGestureCollection { new KeyGesture(Key.F1) });
