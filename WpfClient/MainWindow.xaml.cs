@@ -25,6 +25,7 @@ namespace WpfClient
         private readonly IzdavacController _izdavacController;
         private readonly KnjigaController _knjigaController;
         private readonly PosetilacController _posetilacController;
+        private readonly PoredjenjeController _poredjenjeController;
         public MainWindow()
         {
             InitializeComponent();
@@ -46,6 +47,8 @@ namespace WpfClient
 
             _posetilacController = new PosetilacController(_posetilacDao, _knjigaDao, _kupovinaDao);
             PosetiociPanel.PostaviKontroler(_posetilacController);
+
+            _poredjenjeController = new PoredjenjeController(_posetilacDao, _knjigaDao, _kupovinaDao);
 
             // prozor zauzima 3/4 sirine i visine ekrana (centriranje je u XAML-u)
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
@@ -356,7 +359,13 @@ namespace WpfClient
             prozor.Show();
         }
 
-        // ---------- Help ----------
+        // Edit -> Poredjenje posetilaca po knjigama (Ctrl+K): prozor sa dvije knjige i grupama posetilaca (spec 8.29)
+        private void PoredjenjePosetilaca_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            PoredjenjePosetilacaProzor prozor = new PoredjenjePosetilacaProzor(_poredjenjeController, _knjigaController);
+            prozor.Owner = this;   // centriran u odnosu na glavni prozor
+            prozor.Show();
+        }
 
         // ---------- Help ----------
 
