@@ -1,5 +1,7 @@
 ﻿using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Windows;
+using WpfClient.Localization;
 using Core.Models;
 using WpfClient.Controllers;
 using WpfClient.DTO;
@@ -22,10 +24,20 @@ namespace WpfClient.Views
             _controller = controller;
             _autor = autor;
 
-            Title = "Posetioci autora: " + autor.Ime + " " + autor.Prezime;
+            OsvjeziNaslov();
+
+            // prozor je nemodalan, pa se naslov mijenja i kad se promijeni jezik
+            PropertyChangedEventHandler promjenaJezika = (s, e) => OsvjeziNaslov();
+            TranslationSource.Instance.PropertyChanged += promjenaJezika;
+            Closed += (s, e) => TranslationSource.Instance.PropertyChanged -= promjenaJezika;
 
             DataContext = this;
             Osvjezi("");
+        }
+
+        private void OsvjeziNaslov()
+        {
+            Title = TranslationSource.F("Txt_PosetiociAutora", _autor.Ime, _autor.Prezime);
         }
 
         // Puni tabelu posetiocima koji zadovoljavaju kriterijum (i upit pretrage)

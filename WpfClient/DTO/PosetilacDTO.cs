@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿using static WpfClient.Localization.TranslationSource;
+using System.ComponentModel;
 using System.Text.RegularExpressions;
 using Core.Models;
 
@@ -243,11 +244,11 @@ namespace WpfClient.DTO
         private string ProveriTekst(string vrednost)
         {
             if (string.IsNullOrWhiteSpace(vrednost))
-                return "Polje je obavezno.";
+                return T("Val_Obavezno");
 
             if (vrednost.Contains('|') || vrednost.Contains(';')
                 || vrednost.Contains('\n') || vrednost.Contains('\r'))
-                return "Unos sadrzi nedozvoljene znakove.";
+                return T("Val_Znakovi");
 
             return string.Empty;
         }
@@ -273,20 +274,20 @@ namespace WpfClient.DTO
                             return ProveriTekst(Email);
 
                         if (!Regex.IsMatch(Email, @"^[^@\s]+@[^@.\s]+(\.[^@.\s]+)+$"))
-                            return "E-mail adresa nije ispravna.";
+                            return T("Val_Email");
                         break;
 
                     case "DatumRodjenja":
                         if (!DatumRodjenja.HasValue)
-                            return "Datum rodjenja je obavezan.";
+                            return T("Val_DatumObavezan");
 
                         if (DatumRodjenja.Value > DateTime.Today)
-                            return "Datum ne moze biti u buducnosti.";
+                            return T("Val_DatumBuducnost");
                         break;
 
                     case "TrenutnaGodinaClanstva":
                         if (!int.TryParse(TrenutnaGodinaClanstva, out int godina) || godina <= 0)
-                            return "Unesite ceo broj veci od nule.";
+                            return T("Val_CijeliVeciOdNule");
                         break;
                 }
 

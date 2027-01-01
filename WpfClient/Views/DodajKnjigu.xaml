@@ -1,7 +1,8 @@
 ﻿<Window x:Class="WpfClient.Views.DodajKnjigu"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Dodavanje knjige"
+        xmlns:ns="clr-namespace:WpfClient.Localization"
+        Title="{ns:Loc Naslov_DodavanjeKnjige}"
         Height="720" Width="500"
         WindowStartupLocation="CenterOwner">
 
@@ -30,11 +31,11 @@
                     Orientation="Horizontal"
                     HorizontalAlignment="Right">
 
-            <Button Content="_Odustani"
+            <Button Content="{ns:Loc Btn_Odustani}"
                     Width="100" Margin="5"
                     IsCancel="True"/>
 
-            <Button Content="_Potvrdi"
+            <Button Content="{ns:Loc Btn_Potvrdi}"
                     Width="100" Margin="5"
                     IsEnabled="{Binding Knjiga.IsValid}"
                     Click="Potvrdi_Click"/>
@@ -60,31 +61,31 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <Label Grid.Row="0" Content="ISBN:"/>
+                <Label Grid.Row="0" Content="{ns:Loc Lbl_ISBN}"/>
                 <TextBox Grid.Row="0" Grid.Column="1"
                          Text="{Binding Knjiga.ISBN, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="1" Content="Naziv:"/>
+                <Label Grid.Row="1" Content="{ns:Loc Lbl_Naziv}"/>
                 <TextBox Grid.Row="1" Grid.Column="1"
                          Text="{Binding Knjiga.Naziv, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="2" Content="Žanr:"/>
+                <Label Grid.Row="2" Content="{ns:Loc Lbl_Zanr}"/>
                 <TextBox Grid.Row="2" Grid.Column="1"
                          Text="{Binding Knjiga.Zanr, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="3" Content="Cena:"/>
+                <Label Grid.Row="3" Content="{ns:Loc Lbl_Cena}"/>
                 <TextBox Grid.Row="3" Grid.Column="1"
                          Text="{Binding Knjiga.CenaTekst, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="4" Content="Godina izdanja:"/>
+                <Label Grid.Row="4" Content="{ns:Loc Lbl_GodinaIzdanja}"/>
                 <TextBox Grid.Row="4" Grid.Column="1"
                          Text="{Binding Knjiga.GodinaIzdanjaTekst, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="5" Content="Broj strana:"/>
+                <Label Grid.Row="5" Content="{ns:Loc Lbl_BrojStrana}"/>
                 <TextBox Grid.Row="5" Grid.Column="1"
                          Text="{Binding Knjiga.BrojStranaTekst, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
-                <Label Grid.Row="6" Content="Izdavač:"/>
+                <Label Grid.Row="6" Content="{ns:Loc Lbl_Izdavac}"/>
                 <ComboBox Grid.Row="6" Grid.Column="1"
                           Margin="0,3,0,22"
                           ItemsSource="{Binding Izdavaci}"
@@ -93,7 +94,7 @@
                           SelectedValue="{Binding Knjiga.IzdavacId, ValidatesOnDataErrors=True}"
                           Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
 
-                <Label Grid.Row="7" Content="Autori:" VerticalAlignment="Top"/>
+                <Label Grid.Row="7" Content="{ns:Loc Lbl_Autori}" VerticalAlignment="Top"/>
                 <StackPanel Grid.Row="7" Grid.Column="1">
                     <ListBox x:Name="AutoriListBox"
                              Height="130"

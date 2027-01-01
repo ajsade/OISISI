@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using static WpfClient.Localization.TranslationSource;
+using System.Windows;
 using System.Windows.Controls;
 using Core.Models;
 using WpfClient.Controllers;
@@ -35,7 +36,7 @@ namespace WpfClient.Views
             if (knjiga != null)
             {
                 Knjiga = new KnjigaDTO(knjiga);
-                Title = "Izmjena knjige";
+                Title = T("Naslov_IzmjenaKnjige");
             }
 
             DataContext = this;
@@ -85,7 +86,7 @@ namespace WpfClient.Views
 
             if (greska != null)
             {
-                MessageBox.Show(greska, "Greska",
+                MessageBox.Show(Prevedi(greska), T("Naslov_Greska"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }

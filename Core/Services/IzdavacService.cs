@@ -103,9 +103,9 @@ namespace Core.Services
             if (autor == null)
                 return "Autor nije izdavao knjige kod ovog izdavača.";
 
+            // poruka je fiksan tekst (broj 5 je isti kao MinGodinaIskustvaSefa), da bi se mogla prevesti u WpfClient-u
             if (autor.GodineIskustva < MinGodinaIskustvaSefa)
-                return "Autor mora imati najmanje " + MinGodinaIskustvaSefa +
-                       " godina iskustva da bi postao šef izdavača.";
+                return "Autor mora imati najmanje 5 godina iskustva da bi postao šef izdavača.";
 
             if (izdavac.Sef == autor)
                 return "Taj autor je već šef ovog izdavača.";

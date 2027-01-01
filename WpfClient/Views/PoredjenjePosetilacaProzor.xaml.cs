@@ -1,4 +1,5 @@
-﻿using System.Collections.ObjectModel;
+﻿using static WpfClient.Localization.TranslationSource;
+using System.Collections.ObjectModel;
 using System.Windows;
 using Core.Models;
 using WpfClient.Controllers;
@@ -40,7 +41,7 @@ namespace WpfClient.Views
         {
             if (PrvaCombo.SelectedItem is not ZeljaDTO prva || DrugaCombo.SelectedItem is not ZeljaDTO druga)
             {
-                MessageBox.Show("Izaberite prvu i drugu knjigu.", "Poređenje posetilaca",
+                MessageBox.Show(T("Msg_IzaberiDveKnjige"), T("Naslov_Poredjenje"),
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -48,7 +49,7 @@ namespace WpfClient.Views
             // knjige moraju biti razlicite
             if (prva.Id == druga.Id)
             {
-                MessageBox.Show("Izaberite dvije različite knjige.", "Poređenje posetilaca",
+                MessageBox.Show(T("Msg_RazliciteKnjige"), T("Naslov_Poredjenje"),
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -63,7 +64,7 @@ namespace WpfClient.Views
         {
             if (_prvaId < 0)
             {
-                MessageBox.Show("Prvo izaberite knjige i kliknite Prikaži.", "Poređenje posetilaca",
+                MessageBox.Show(T("Msg_PrvoPrikazi"), T("Naslov_Poredjenje"),
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }

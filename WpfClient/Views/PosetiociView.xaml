@@ -1,6 +1,7 @@
 ﻿<UserControl x:Class="WpfClient.Views.PosetiociView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ns="clr-namespace:WpfClient.Localization"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
@@ -14,14 +15,14 @@
                     HorizontalAlignment="Center"
                     Margin="0,6,0,6">
             <Button x:Name="PrethodnaButton"
-                    Content="Prethodna"
+                    Content="{ns:Loc Btn_Prethodna}"
                     Padding="10,3" Margin="0,0,12,0"
                     Click="Prethodna_Click"/>
             <TextBlock x:Name="StranaTextBlock"
                        Text="Strana 1 / 1"
                        VerticalAlignment="Center"/>
             <Button x:Name="SledecaButton"
-                    Content="Sljedeća"
+                    Content="{ns:Loc Btn_Sljedeca}"
                     Padding="10,3" Margin="12,0,0,0"
                     Click="Sledeca_Click"/>
         </StackPanel>
@@ -37,25 +38,25 @@
                   Sorting="PosetiociDataGrid_Sorting">
 
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Broj članske karte"
+                <DataGridTextColumn Header="{ns:Loc Kol_BrojKarte}"
                                     Binding="{Binding BrojClanskeKarte}"
                                     SortMemberPath="BrojClanskeKarte" Width="*"/>
-                <DataGridTextColumn Header="Ime"
+                <DataGridTextColumn Header="{ns:Loc Kol_Ime}"
                                     Binding="{Binding Ime}"
                                     SortMemberPath="Ime" Width="*"/>
-                <DataGridTextColumn Header="Prezime"
+                <DataGridTextColumn Header="{ns:Loc Kol_Prezime}"
                                     Binding="{Binding Prezime}"
                                     SortMemberPath="Prezime" Width="*"/>
-                <DataGridTextColumn Header="Adresa"
+                <DataGridTextColumn Header="{ns:Loc Kol_Adresa}"
                                     Binding="{Binding AdresaTekst}"
                                     CanUserSort="False" Width="2*"/>
-                <DataGridTextColumn Header="Godina članstva"
+                <DataGridTextColumn Header="{ns:Loc Kol_GodinaClanstva}"
                                     Binding="{Binding TrenutnaGodinaClanstva}"
                                     SortMemberPath="TrenutnaGodinaClanstva" Width="*"/>
-                <DataGridTextColumn Header="Status"
+                <DataGridTextColumn Header="{ns:Loc Kol_Status}"
                                     Binding="{Binding Status}"
                                     SortMemberPath="Status" Width="*"/>
-                <DataGridTextColumn Header="Prosečna ocena"
+                <DataGridTextColumn Header="{ns:Loc Kol_ProsecnaOcena}"
                                     Binding="{Binding ProsecnaOcena, StringFormat={}{0:0.0}}"
                                     SortMemberPath="ProsecnaOcena" Width="*"/>
             </DataGrid.Columns>

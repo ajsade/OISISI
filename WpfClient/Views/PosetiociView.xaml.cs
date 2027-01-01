@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using Core.Models;
 using Core.Observer;
 using WpfClient.Controllers;
+using WpfClient.Localization;
 using WpfClient.DTO;
 
 namespace WpfClient.Views
@@ -28,10 +29,14 @@ namespace WpfClient.Views
         private string? _sortKolona;          // po kojoj koloni se sortira (null = bez sortiranja)
         private bool _rastuce = true;         // smjer sortiranja
         private int _strana = 1;              // trenutna stranica
+        private int _ukupnoStrana = 1;        // ukupan broj stranica
 
         public PosetiociView()
         {
             InitializeComponent();
+
+            // kad se promijeni jezik, "Strana x / y" se ispisuje iznova
+            TranslationSource.Instance.PropertyChanged += (s, e) => OsvjeziTekstStrane();
             DataContext = this;
         }
 
@@ -93,8 +98,6 @@ namespace WpfClient.Views
             var (stavke, strana, ukupnoStrana) =
                 _controller.PrikaziStranicu(_upit, _sortKolona, _rastuce, _strana, VelicinaStrane);
 
-            _strana = strana;
-
             Posetioci.Clear();
 
             foreach (Posetilac posetilac in stavke)
@@ -102,11 +105,19 @@ namespace WpfClient.Views
                 Posetioci.Add(new PosetilacDTO(posetilac));
             }
 
-            StranaTextBlock.Text = "Strana " + strana + " / " + ukupnoStrana;
+            _strana = strana;
+            _ukupnoStrana = ukupnoStrana;
+            OsvjeziTekstStrane();
             PrethodnaButton.IsEnabled = strana > 1;
             SledecaButton.IsEnabled = strana < ukupnoStrana;
 
             OsvjeziStrelice();
+        }
+
+        // tekst "Strana x / y" na trenutnom jeziku
+        private void OsvjeziTekstStrane()
+        {
+            StranaTextBlock.Text = TranslationSource.F("Txt_Strana", _strana, _ukupnoStrana);
         }
 
         // strelica u zaglavlju kolone po kojoj je sortirano (gore = rastuce, dole = opadajuce)

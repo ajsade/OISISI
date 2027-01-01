@@ -1,7 +1,8 @@
 ﻿<Window x:Class="WpfClient.Views.DodajNaListuZeljaDijalog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Dodavanje knjige"
+        xmlns:ns="clr-namespace:WpfClient.Localization"
+        Title="{ns:Loc Naslov_DodavanjeKnjige}"
         Height="350" Width="450"
         ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">
@@ -13,13 +14,13 @@
                     HorizontalAlignment="Right"
                     Margin="0,10,0,0">
 
-            <Button Content="_Odustani"
+            <Button Content="{ns:Loc Btn_Odustani}"
                     Width="100" Margin="5"
                     IsCancel="True"/>
 
             <!-- ukljucuje se tek kad je neka knjiga izabrana (Lista_SelectionChanged) -->
             <Button x:Name="DodajButton"
-                    Content="_Dodaj"
+                    Content="{ns:Loc Btn_Dodaj}"
                     Width="100" Margin="5"
                     IsEnabled="False"
                     IsDefault="True"

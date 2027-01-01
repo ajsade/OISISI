@@ -1,4 +1,5 @@
-﻿using Core.Models;
+﻿using static WpfClient.Localization.TranslationSource;
+using Core.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -6,81 +7,81 @@ using System.Text;
 using System.Text.RegularExpressions;
 
 namespace WpfClient.DTO
+{
+    // Po uzoru na VehicleDTO.cs iz CRUDExample, vezbe 5.
+    public class AutorDTO : INotifyPropertyChanged, IDataErrorInfo
     {
-        // Po uzoru na VehicleDTO.cs iz CRUDExample, vezbe 5.
-        public class AutorDTO : INotifyPropertyChanged, IDataErrorInfo
+        public int Id { get; set; }
+
+        private string ime = "";
+        public string Ime
         {
-            public int Id { get; set; }
-
-            private string ime = "";
-            public string Ime
+            get { return ime; }
+            set
             {
-                get { return ime; }
-                set
+                if (value != ime)
                 {
-                    if (value != ime)
-                    {
-                        ime = value;
-                        OnPropertyChanged("Ime");
-                    }
+                    ime = value;
+                    OnPropertyChanged("Ime");
                 }
             }
+        }
 
-            private string prezime = "";
-            public string Prezime
+        private string prezime = "";
+        public string Prezime
+        {
+            get { return prezime; }
+            set
             {
-                get { return prezime; }
-                set
+                if (value != prezime)
                 {
-                    if (value != prezime)
-                    {
-                        prezime = value;
-                        OnPropertyChanged("Prezime");
-                    }
+                    prezime = value;
+                    OnPropertyChanged("Prezime");
                 }
             }
+        }
 
-            private string brojLicneKarte = "";
-            public string BrojLicneKarte
+        private string brojLicneKarte = "";
+        public string BrojLicneKarte
+        {
+            get { return brojLicneKarte; }
+            set
             {
-                get { return brojLicneKarte; }
-                set
+                if (value != brojLicneKarte)
                 {
-                    if (value != brojLicneKarte)
-                    {
-                        brojLicneKarte = value;
-                        OnPropertyChanged("BrojLicneKarte");
-                    }
+                    brojLicneKarte = value;
+                    OnPropertyChanged("BrojLicneKarte");
                 }
             }
+        }
 
-            private DateTime? datumRodjenja;
-            public DateTime? DatumRodjenja
+        private DateTime? datumRodjenja;
+        public DateTime? DatumRodjenja
+        {
+            get { return datumRodjenja; }
+            set
             {
-                get { return datumRodjenja; }
-                set
+                if (value != datumRodjenja)
                 {
-                    if (value != datumRodjenja)
-                    {
-                        datumRodjenja = value;
-                        OnPropertyChanged("DatumRodjenja");
-                    }
+                    datumRodjenja = value;
+                    OnPropertyChanged("DatumRodjenja");
                 }
             }
+        }
 
-            private string email = "";
-            public string Email
+        private string email = "";
+        public string Email
+        {
+            get { return email; }
+            set
             {
-                get { return email; }
-                set
+                if (value != email)
                 {
-                    if (value != email)
-                    {
-                        email = value;
-                        OnPropertyChanged("Email");
-                    }
+                    email = value;
+                    OnPropertyChanged("Email");
                 }
             }
+        }
 
         private string telefon = "";
         public string Telefon
@@ -167,19 +168,19 @@ namespace WpfClient.DTO
         }
 
         public AutorDTO(Autor autor)
-            {
-                Id = autor.Id;
-                ime = autor.Ime;
-                prezime = autor.Prezime;
-                brojLicneKarte = autor.BrojLicneKarte;
-                datumRodjenja = autor.DatumRodjenja;
-                email = autor.Email;
-                telefon = autor.Telefon;
-                ulica = autor.Adresa.Ulica;
-                broj = autor.Adresa.Broj;
-                grad = autor.Adresa.Grad;
-                drzava = autor.Adresa.Drzava;
-                godineIskustva = autor.GodineIskustva.ToString();
+        {
+            Id = autor.Id;
+            ime = autor.Ime;
+            prezime = autor.Prezime;
+            brojLicneKarte = autor.BrojLicneKarte;
+            datumRodjenja = autor.DatumRodjenja;
+            email = autor.Email;
+            telefon = autor.Telefon;
+            ulica = autor.Adresa.Ulica;
+            broj = autor.Adresa.Broj;
+            grad = autor.Adresa.Grad;
+            drzava = autor.Adresa.Drzava;
+            godineIskustva = autor.GodineIskustva.ToString();
         }
 
         public AutorDTO()
@@ -216,11 +217,11 @@ namespace WpfClient.DTO
         private string ProveriTekst(string vrednost)
         {
             if (string.IsNullOrWhiteSpace(vrednost))
-                return "Polje je obavezno.";
+                return T("Val_Obavezno");
 
             if (vrednost.Contains('|') || vrednost.Contains('\n')
                 || vrednost.Contains('\r'))
-                return "Unos sadrzi nedozvoljene znakove.";
+                return T("Val_Znakovi");
 
             return string.Empty;
         }
@@ -254,21 +255,21 @@ namespace WpfClient.DTO
 
                         if (!Regex.IsMatch(Email,
                             @"^[^@\s]+@[^@.\s]+(\.[^@.\s]+)+$"))
-                            return "E-mail adresa nije ispravna.";
+                            return T("Val_Email");
                         break;
 
                     case "DatumRodjenja":
                         if (!DatumRodjenja.HasValue)
-                            return "Datum rodjenja je obavezan.";
+                            return T("Val_DatumObavezan");
 
                         if (DatumRodjenja.Value > DateTime.Today)
-                            return "Datum ne moze biti u buducnosti.";
+                            return T("Val_DatumBuducnost");
                         break;
 
                     case "GodineIskustva":
                         if (!int.TryParse(GodineIskustva, out int godine)
                             || godine < 0)
-                            return "Unesite nenegativan ceo broj.";
+                            return T("Val_Nenegativan");
                         break;
                 }
 
@@ -299,16 +300,14 @@ namespace WpfClient.DTO
         }
         public event PropertyChangedEventHandler? PropertyChanged;
 
-            protected virtual void OnPropertyChanged(string name)
+        protected virtual void OnPropertyChanged(string name)
+        {
+            if (PropertyChanged != null)
             {
-                if (PropertyChanged != null)
-                {
-                    PropertyChanged(this,
-                        new PropertyChangedEventArgs(name));
-                    PropertyChanged(this, new PropertyChangedEventArgs("IsValid"));
-            }
+                PropertyChanged(this,
+                    new PropertyChangedEventArgs(name));
+                PropertyChanged(this, new PropertyChangedEventArgs("IsValid"));
             }
         }
     }
-
-
+}
